@@ -4,32 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meeting</title>
+    <title>GarmentCost - Create Costing Request</title>
     <!-- Google Fonts for Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Feather Icons for lightweight SVGs -->
-    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons@4.29.2/dist/feather.min.js"></script>
 </head>
 <style>
     :root {
-        --primary: #3b82f6;
-        --primary-hover: #2563eb;
+        --primary: #2563eb;
+        --primary-hover: #1d4ed8;
         --primary-light: #eff6ff;
-        --bg-page: #f4f7fb;
+        --bg-page: #f8fafc;
         --bg-surface: #ffffff;
-        --text-main: #1e293b;
+        --text-main: #0f172a;
         --text-muted: #64748b;
         --border-color: #e2e8f0;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
-        --font-family: 'Inter', system-ui, sans-serif;
-        --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        --primary-color: #2563eb;
-        --surface-color: #ffffff;
+        --border-focus: #93c5fd;
+        --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+
+        --success: #10b981;
+        --success-bg: #d1fae5;
+
+        --font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
     * {
@@ -43,75 +44,176 @@
         background-color: var(--bg-page);
         color: var(--text-main);
         line-height: 1.5;
+        padding-bottom: 100px;
+        /* space for sticky footer */
     }
 
-    a {
-        text-decoration: none;
-        color: inherit;
-        transition: var(--transition);
+    /* Typography & Layout Utility Base */
+    .mt-2 {
+        margin-top: 0.5rem;
     }
 
-    .nav-links a.active-nav {
-        color: var(--text-main);
-        font-weight: 600;
-        border-bottom: 2px solid var(--primary-color);
-        padding-bottom: 4px;
+    .mt-4 {
+        margin-top: 1rem;
     }
 
-    .spinner {
+    .mb-4 {
+        margin-bottom: 1rem;
+    }
+
+    .pb-24 {
+        padding-bottom: 6rem;
+    }
+
+    .p-2 {
+        padding: 0.5rem;
+    }
+
+    .min-h-40 {
+        min-height: 40px;
+    }
+
+    .text-blue {
+        color: var(--primary);
+    }
+
+    .bg-gray-50 {
+        background-color: #f8fafc !important;
+    }
+
+    .rounded {
+        border-radius: 6px;
+    }
+
+    .border {
+        border: 1px solid var(--border-color);
+    }
+
+    .sm-icon {
+        width: 16px;
+        height: 16px;
         display: inline-block;
-        width: 14px;
-        height: 14px;
-        border: 2px solid rgba(255, 255, 255, 0.3);
-        border-radius: 50%;
-        border-top-color: currentColor;
-        animation: spin 0.8s ease-in-out infinite;
-        margin-right: 6px;
-        vertical-align: sub;
+        vertical-align: middle;
     }
 
-    @keyframes spin {
+    .hidden-input {
+        display: none;
+        animation: fadeIn 0.2s ease-in;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-4px);
+        }
+
         to {
-            transform: rotate(360deg);
+            opacity: 1;
+            transform: translateY(0);
         }
     }
 
-    /* Navbar */
-    /* .navbar {
-    background-color: var(--bg-surface);
-    border-bottom: 1px solid var(--border-color);
-    padding: 0 2rem; height: 64px;
-    display: flex; align-items: center; justify-content: space-between;
-} */
+    .status-indicator {
+        padding: 10px 16px;
+        border-radius: 8px;
+        background-color: var(--primary-light);
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 1rem;
+        border: 1px solid #bfdbfe;
+        display: inline-block;
+    }
+
+    /* Custom Combobox UI */
+    .w-full {
+        width: 100%;
+    }
+
+    .relative {
+        position: relative;
+    }
+
+    .combobox-container {
+        position: relative;
+    }
+
+    .combobox-container input {
+        padding-right: 2.5rem;
+        /* space for the down arrow/icon */
+    }
+
+    .combobox-container .combo-icon {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        width: 16px;
+        pointer-events: none;
+    }
+
+    .combo-dropdown {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        width: 100%;
+        max-height: 200px;
+        overflow-y: auto;
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        box-shadow: var(--shadow-lg);
+        z-index: 1000;
+        list-style: none;
+        margin: 0;
+        padding: 4px 0;
+    }
+
+    .combo-dropdown li.combo-item {
+        padding: 8px 12px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background-color 0.2s;
+    }
+
+    .combo-dropdown li.combo-item:hover,
+    .combo-dropdown li.combo-item.highlighted {
+        background-color: var(--primary-light);
+        color: var(--primary);
+    }
+
+    .delete-item-btn {
+        color: #ef4444;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        opacity: 0.5;
+        padding: 4px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+    }
+
+    .delete-item-btn:hover {
+        opacity: 1;
+        background-color: #fee2e2;
+    }
+
+    /* Navigation Navbar */
     .navbar {
+        background-color: var(--bg-surface);
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.75rem 2rem;
+        min-height: 64px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 32px;
-        background-color: var(--surface-color);
-        border-bottom: 1px solid var(--border-color);
         position: sticky;
         top: 0;
         z-index: 50;
-        box-shadow: var(--shadow-sm);
-    }
-
-    .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 24px;
-        font-size: 14px;
-        font-weight: 500;
-        color: var(--text-muted);
-    }
-
-    .nav-links a {
-        color: var(--primary-color);
-
-    }
-
-    .nav-links a:hover {
-        color: var(--text-main);
     }
 
     .nav-left,
@@ -124,44 +226,59 @@
     .logo {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
+        gap: 0.5rem;
         font-weight: 700;
-        font-size: 1.1rem;
+        font-size: 1.125rem;
+        color: var(--primary);
     }
 
     .logo-icon {
-        background-color: var(--primary);
-        color: white;
-        border-radius: 6px;
-        padding: 4px;
-        width: 28px;
-        height: 28px;
+        color: var(--primary);
+        fill: var(--primary);
+        width: 20px;
+    }
+
+    .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 1.5rem;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--text-muted);
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+        color: var(--primary);
     }
 
     .search-bar {
         display: flex;
         align-items: center;
-        background: #f1f5f9;
+        background: var(--bg-page);
         padding: 0.5rem 1rem;
-        border-radius: 6px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
         color: var(--text-muted);
-        width: 300px;
-        margin-left: 1rem;
+    }
+
+    .search-bar svg {
+        width: 16px;
+        margin-right: 8px;
     }
 
     .search-bar input {
         border: none;
         background: none;
         outline: none;
-        margin-left: 8px;
-        font-family: inherit;
-        width: 100%;
-        font-size: 0.85rem;
-    }
-
-    .icon-btn {
-        color: var(--text-muted);
-        cursor: pointer;
+        font-family: var(--font-family);
+        font-size: 0.875rem;
+        width: 200px;
     }
 
     .profile-pic img {
@@ -171,9 +288,700 @@
         object-fit: cover;
     }
 
+    /* Main Container */
+    .main-container {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    /* Page Header */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.5rem;
+    }
+
+    .title-area h1 {
+        font-size: 1.875rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        margin: 0.5rem 0;
+    }
+
+    .title-area p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    .workflow-badge {
+        color: var(--primary);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        text-transform: uppercase;
+    }
+
+    .serial-id-box {
+        background-color: var(--primary-light);
+        border: 1px solid #bfdbfe;
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .serial-label {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        font-weight: 600;
+        letter-spacing: 0.05em;
+    }
+
+    .serial-value {
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Form Sections */
+    .form-section {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: var(--shadow-sm);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .form-section:hover {
+        box-shadow: var(--shadow-md);
+    }
+
+    .section-header-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .section-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1.5rem;
+    }
+
+    .icon-circle {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background-color: var(--primary-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .icon-circle svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    /* Grids & Inputs */
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .input-group label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #334155;
+    }
+
+    .input-group label .required {
+        color: #ef4444;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        color: var(--text-main);
+        transition: all 0.2s;
+        background: #fff;
+        outline: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: #94a3b8;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: var(--border-focus);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    select {
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1em;
+    }
+
+    .fabric-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    .fabric-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 760px;
+    }
+
+    .fabric-table th,
+    .fabric-table td {
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.5rem;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    .fabric-table th {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        background: #f8fafc;
+        font-weight: 600;
+    }
+
+    .fabric-table td input,
+    .fabric-table td select {
+        padding: 0.5rem 0.6rem;
+        font-size: 0.85rem;
+    }
+
+    .fabric-opt-chip {
+        border: 1px solid #bfdbfe;
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-radius: 6px;
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+    }
+
+    .fabric-row-remove-btn {
+        border: 1px solid #fecaca;
+        background: #fff1f2;
+        color: #dc2626;
+        border-radius: 6px;
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    /* Upload Zone */
+    .upload-zone {
+        border: 1px dashed #cbd5e1;
+        border-radius: 12px;
+        background-color: #f8fafc;
+        padding: 2rem;
+        text-align: center;
+        transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .upload-zone:hover {
+        border-color: var(--primary);
+        background-color: var(--primary-light);
+    }
+
+    .upload-zone.drag-active {
+        border-color: var(--primary);
+        background-color: var(--primary-light);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    .upload-icon {
+        color: var(--primary);
+        width: 32px;
+        height: 32px;
+        margin-bottom: 0.5rem;
+    }
+
+    .upload-text {
+        font-size: 0.95rem;
+    }
+
+    .upload-subtext {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+    }
+
+    .or-divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        margin: 1.5rem 0;
+        color: #cbd5e1;
+    }
+
+    .or-divider::before,
+    .or-divider::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .or-divider span {
+        padding: 0 10px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .url-input {
+        width: 80% !important;
+        margin: 0 auto;
+        display: block;
+    }
+
+    /* Toggles & Flags */
+    .flags-grid {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 2rem;
+    }
+
+    .toggle-group {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .toggle-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .toggle-label {
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    .toggle-desc {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+    }
+
+    /* The switch container */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 24px;
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #cbd5e1;
+        transition: .4s;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: .4s;
+    }
+
+    input:checked+.slider {
+        background-color: var(--primary);
+    }
+
+    input:focus+.slider {
+        box-shadow: 0 0 1px var(--primary);
+    }
+
+    input:checked+.slider:before {
+        transform: translateX(20px);
+    }
+
+    .slider.round {
+        border-radius: 34px;
+    }
+
+    .slider.round:before {
+        border-radius: 50%;
+    }
+
+
+    /* Button Tabs */
+    .button-group-tabs {
+        display: flex;
+        background: #f1f5f9;
+        border-radius: 8px;
+        padding: 4px;
+    }
+
+    .tab-btn {
+        flex: 1;
+        border: none;
+        background: transparent;
+        border-radius: 6px;
+        padding: 8px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        cursor: pointer;
+        color: var(--text-muted);
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .tab-btn.active {
+        background: white;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        color: var(--primary);
+        border: 1px solid var(--primary);
+    }
+
+
+    /* Path Input */
+    .path-input-group {
+        display: flex;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        overflow: hidden;
+        background: white;
+    }
+
+    .path-prefix {
+        background: #f8fafc;
+        padding: 0.75rem 1rem;
+        border-right: 1px solid var(--border-color);
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .path-input-group input {
+        border: none;
+        border-radius: 0;
+    }
+
+
+    /* Tags & Attendees */
+    .attendees-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        background-color: #f1f5f9;
+    }
+
+    .tag-green .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #10b981;
+    }
+
+    .tag-blue .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #3b82f6;
+    }
+
+    .tag-purple .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #8b5cf6;
+    }
+
+    .tag-orange .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #f97316;
+    }
+
+    .add-guest-btn {
+        background: transparent;
+        border: none;
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        padding: 6px 12px;
+    }
+
+    .add-guest-btn:hover {
+        text-decoration: underline;
+    }
+
+    /* Buttons */
+    .btn-primary {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+        transform: scale(0.98);
+    }
+
+    .btn-secondary {
+        background-color: white;
+        color: var(--text-main);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+        background-color: #f8fafc;
+    }
+
+    .btn-outline-blue {
+        background-color: transparent;
+        color: var(--primary);
+        border: 1px solid var(--primary);
+        border-radius: 6px;
+        padding: 8px 16px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s;
+    }
+
+    .btn-outline-blue:hover {
+        background-color: var(--primary-light);
+    }
+
+    /* Sticky Footer Banner */
+    .sticky-footer {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 48px);
+        max-width: 900px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        z-index: 100;
+    }
+
+    .footer-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .status-badge.success {
+        background-color: var(--success-bg);
+        color: #065f46;
+    }
+
+    .autosave-text {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .footer-right {
+        display: flex;
+        gap: 12px;
+    }
+
+    /* Hidden elements to contain form data matching Google Sheet schema implicitly */
+    .hidden-fields {
+        display: none;
+    }
+
+    @media (max-width: 768px) {
+
+        .grid-2,
+        .grid-3,
+        .flags-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sticky-footer {
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            bottom: 0;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .footer-right {
+            width: 100%;
+        }
+
+        .footer-right button {
+            flex: 1;
+            justify-content: center;
+        }
+
+    }
+
+    /*+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+    /* Loader pour bouton submit (spinner devant le texte) */
+    #submit-btn.btn-loading {
+        position: relative;
+        pointer-events: none;
+        /* empêche le clic pendant l'animation */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        /* espace entre spinner et texte */
+    }
+
+    #submit-btn.btn-loading::before {
+        content: "";
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid white;
+        /* couleur du spinner */
+        border-top: 2px solid transparent;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+
     .profile-container {
         position: relative;
         cursor: pointer;
+    }
+
+    .profile-pic img {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid white;
+        transition: transform 0.2s, opacity 0.2s;
     }
 
     .profile-container:hover .profile-pic img {
@@ -240,748 +1048,53 @@
         font-weight: 600;
         cursor: pointer;
         transition: background 0.2s;
-    }
-
-    .sign-out-btn:hover {
-        background: rgba(239, 68, 68, 0.1);
-    }
-
-    /* Main layout */
-    .main-container {
-        max-width: 1200px;
-        margin: 2rem auto;
-        padding: 0 1rem;
-    }
-
-    .session-label {
-        font-size: 0.75rem;
-        font-weight: 700;
-        color: var(--text-muted);
-        letter-spacing: 0.05em;
-        margin-bottom: 0.25rem;
-    }
-
-    .page-title {
-        font-size: 1.5rem;
-        font-weight: 600;
-        margin-bottom: 1.5rem;
-    }
-
-    /* Current session */
-    .current-session {
-        margin-bottom: 2rem;
-    }
-
-    .active-request-box {
-        background: var(--bg-surface);
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
-        padding: 1.5rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        box-shadow: var(--shadow-sm);
-    }
-
-    .active-left {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-    }
-
-    .badge-blue {
-        background: #e0e7ff;
-        color: #4338ca;
-        font-size: 0.75rem;
-        font-weight: 700;
-        padding: 4px 10px;
-        border-radius: 4px;
-    }
-
-    .active-id {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #1e293b;
-    }
-
-    .active-subtext {
-        margin-top: 0.5rem;
-        font-size: 0.9rem;
-        color: var(--text-muted);
-    }
-
-    /* Table Section */
-    .list-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 1rem;
-        padding: 18px 20px 10px;
-    }
-
-    .list-header h2 {
-        font-size: 1.1rem;
-        font-weight: 600;
-    }
-
-    .list-header-actions {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .header-action-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        border: 1px solid var(--border-color);
-        background: #fff;
-        color: #475569;
-        border-radius: 10px;
-        padding: 8px 14px;
-        font-size: 0.78rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: var(--transition);
-    }
-
-    .header-action-btn i {
-        width: 14px;
-        height: 14px;
-    }
-
-    .header-action-btn:hover {
-        border-color: #cbd5e1;
-        background: #f8fafc;
-    }
-
-    .header-action-btn.export-btn { color: #475569; }
-
-    .table-card {
-        background: var(--bg-surface);
-        border-top: 1px solid var(--border-color);
-        overflow: hidden;
-    }
-
-    .data-table {
-        width: 100%;
-        border-collapse: collapse;
         text-align: left;
     }
 
-    .data-table th {
-        background: #ffffff;
-        padding: 1rem;
-        font-size: 0.7rem;
-        font-weight: 600;
-        color: var(--text-muted);
-        border-bottom: 1px solid var(--border-color);
+    .sign-out-btn:hover {
+        background-color: #fef2f2;
     }
 
-    .data-table td {
-        padding: 0.8rem;
-        margin: 0.5rem;
-        font-size: 0.8rem;
-        border-bottom: 1px solid var(--border-color);
-        vertical-align: middle;
-    }
-
-    .req-id-link {
-        color: var(--primary);
-        font-weight: 500;
-        text-decoration: none;
-        cursor: pointer;
-        width: 100%;
-    }
-
-    .req-id-link:hover {
-        text-decoration: underline;
-    }
-
-    /* table components */
-    .status-pill {
-        font-size: 0.8rem;
-        font-weight: 600;
-        padding: 4px 8px;
-        border-radius: 4px;
-        background: #e2e8f0;
-        color: #475569;
-        display: inline-block;
-    }
-
-    /* Footer */
-    .table-footer {
-        padding: 0.9rem 1rem 1rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        border-top: 1px solid var(--border-color);
-    }
-
-    .pagination {
-        display: flex;
-        gap: 0.5rem;
-    }
-
-    .btn-page {
-        background: white;
-        border: 1px solid var(--border-color);
-        padding: 6px 12px;
-        border-radius: 6px;
-        cursor: pointer;
-        font-size: 0.75rem;
-    }
-
-    .btn-page:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
-
-    /* Buttons */
-    .btn-outline-blue {
-        background: transparent;
-        color: var(--primary);
-        border: 1px solid var(--primary);
-        border-radius: 6px;
-        padding: 6px 16px;
-        font-weight: 600;
-        font-size: 0.85rem;
-        cursor: pointer;
-        transition: all 0.2s;
-    }
-
-    .btn-outline-blue:hover {
-        background: var(--primary-light);
-    }
-
-    .btn-primary {
-        background: var(--primary);
-        color: white;
-        border: none;
-        border-radius: 6px;
-        padding: 8px 16px;
-        font-weight: 600;
-        font-size: 0.9rem;
-        cursor: pointer;
-        transition: background 0.2s;
-    }
-
-    .btn-primary:hover {
-        background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-        background: white;
-        color: var(--text-main);
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
-        padding: 8px 16px;
-        font-weight: 600;
-        font-size: 0.9rem;
-        cursor: pointer;
-        transition: background 0.2s;
-    }
-
-    .btn-secondary:hover {
-        background: #f8fafc;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.4);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 1000;
-    }
-
-    .modal-window {
-        background: white;
-        width: 920px;
-        max-width: 96vw;
-        max-height: 90vh;
-        border-radius: 8px;
-        display: flex;
-        flex-direction: column;
-        box-shadow: var(--shadow-lg);
-        overflow: hidden;
-    }
-
-    .modal-header {
-        padding: 1.25rem 1.5rem;
-        border-bottom: 1px solid var(--border-color);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .modal-header h2 {
-        font-size: 1.1rem;
-        font-weight: 600;
-    }
-
-    .close-btn {
-        background: none;
-        border: none;
-        font-size: 1.5rem;
-        cursor: pointer;
-        color: var(--text-muted);
-    }
-
-    .modal-body {
-        padding: 1.5rem;
-        overflow-y: auto;
-        flex: 1;
-    }
-
-    .modal-footer {
-        padding: 1rem 1.5rem;
-        border-top: 1px solid var(--border-color);
-        display: flex;
-        justify-content: flex-end;
-        gap: 8px;
-        background: #f8fafc;
-    }
-
-    /* Detail List */
-    .form-list {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .detail-row {
-        display: flex;
-        justify-content: space-between;
-        border-bottom: 1px dashed #e2e8f0;
-        padding-bottom: 0.5rem;
-        align-items: center;
-    }
-
-    .detail-label {
-        color: var(--text-muted);
-        font-size: 0.9rem;
-        font-weight: 500;
-    }
-
-    .detail-value {
-        font-weight: 500;
-        font-size: 0.95rem;
-        text-align: right;
-        max-width: 60%;
-    }
-
-    .detail-input {
-        padding: 4px 8px;
-        border: 1px solid #cbd5e1;
-        border-radius: 4px;
-        text-align: right;
-    }
-
-    .fabric-table-wrap {
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
-        margin-bottom: 14px;
-        overflow: hidden;
-        background: #ffffff;
-    }
-
-    .fabric-table-toolbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 8px 10px;
-        border-bottom: 1px solid #e2e8f0;
-        background: #f8fafc;
-    }
-
-    .fabric-table-title {
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: #334155;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-    }
-
-    .fabric-col-actions {
-        display: flex;
-        gap: 6px;
-    }
-
-    .fabric-col-btn {
-        border: 1px solid #cbd5e1;
-        background: #ffffff;
-        color: #334155;
-        border-radius: 6px;
-        width: 28px;
-        height: 28px;
-        font-size: 1rem;
-        font-weight: 600;
-        cursor: pointer;
-        line-height: 1;
-    }
-
-    .fabric-col-btn:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
-    }
-
-    .fabric-table {
-        width: 100%;
-        border-collapse: collapse;
-        table-layout: fixed;
-    }
-
-    .fabric-table th,
-    .fabric-table td {
-        border-right: 1px solid #e2e8f0;
-        border-bottom: 1px solid #e2e8f0;
-        padding: 8px 10px;
-        font-size: 0.82rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    .fabric-table th:last-child,
-    .fabric-table td:last-child {
-        border-right: none;
-    }
-
-    .fabric-table tr:last-child td {
-        border-bottom: none;
-    }
-
-    .fabric-table th {
-        background: #f8fafc;
-        color: #475569;
-        text-transform: uppercase;
-        font-size: 0.75rem;
-        letter-spacing: 0.02em;
-        font-weight: 700;
-    }
-
-    .fabric-opt-chip {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 24px;
-        height: 24px;
-        padding: 0 8px;
-        border-radius: 999px;
-        background: #e2e8f0;
-        color: #334155;
-        font-size: 0.76rem;
-        font-weight: 700;
-    }
-
-    .fabric-cell-input,
-    .fabric-cell-select {
-        width: 100%;
-        min-width: 0;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-        padding: 6px 8px;
-        font-size: 0.8rem;
-        background: #fff;
-    }
-
-    .fabric-cell-input:disabled,
-    .fabric-cell-select:disabled {
-        background: #f8fafc;
-        color: #64748b;
-        cursor: not-allowed;
-    }
-
-    /* Filter */
-    /* Filter Bar Styling */
-    .filter-bar {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(15, 23, 42, 0.42);
-        z-index: 1300;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .filter-bar.active {
-        display: flex;
-    }
-
-    .filter-modal-window {
-        width: min(420px, 92vw);
-        background: #fff;
-        border-radius: 8px;
-        border: 1px solid var(--border-color);
-        box-shadow: var(--shadow-lg);
-        padding: 18px 16px 14px;
-    }
-
-    .filter-modal-title {
-        font-size: 1.15rem;
-        font-weight: 700;
-        margin-bottom: 12px;
-        color: #0f172a;
-    }
-
-    .filter-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    .filter-group {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .filter-group label {
-        font-size: 0.62rem;
-        font-weight: 600;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-    }
-
-    .filter-group select {
-        padding: 8px;
-        border-radius: 6px;
-        border: 1px solid var(--border-color);
-        font-family: inherit;
-        font-size: 0.85rem;
-        outline: none;
-        background-color: #f9fafb;
-    }
-
-    .filter-actions {
-        display: flex;
-        align-items: center;
-    }
-
-    .multi-select-container {
-        background: #f8fafc;
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
-        height: 120px;
-        overflow-y: auto;
-        padding: 8px;
-    }
-
-    .custom-select {
-        position: relative;
-        width: 100%;
-    }
-
-    .select-input-wrapper {
-        display: flex;
-        align-items: center;
-        background: white;
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
-        padding: 0 8px;
-    }
-
-    .select-input-wrapper input {
-        border: none;
-        outline: none;
-        padding: 7px 4px;
-        width: 100%;
-        font-size: 0.78rem;
-    }
-
-    .toggle-icon {
+    .sign-out-btn i {
         width: 16px;
         height: 16px;
-        cursor: pointer;
-        color: var(--text-muted);
     }
 
-    .options-dropdown {
-        position: absolute;
-        top: 105%;
-        left: 0;
-        right: 0;
-        background: white;
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
-        max-height: 200px;
-        overflow-y: auto;
-        z-index: 10;
-        box-shadow: var(--shadow-lg);
-        display: none;
-        /* Caché par défaut */
-        padding: 5px;
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
     }
 
-    .options-dropdown.show {
-        display: block;
-        max-height: 120px;
-        overflow: scroll;
-    }
-
-    .filter-footer {
-        margin-top: 12px;
-        display: flex;
-        justify-content: flex-end;
-        gap: 8px;
-    }
-
-    .filter-footer .btn-primary,
-    .filter-footer .btn-secondary {
-        font-size: 0.75rem;
-        padding: 6px 12px;
-    }
-
-    .filter-option {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 6px 8px;
-        font-size: 0.8rem;
-        cursor: pointer;
-        border-radius: 4px;
-    }
-
-    .filter-option:hover {
-        background: var(--primary-light);
-    }
-
-    .filter-option.selected {
-        background: #eaf2ff;
-        color: #1d4ed8;
-        font-weight: 600;
-    }
-    .hero-stats {
-        display: flex;
-        gap: 12px;
-        margin-top: 12px;
-        flex-wrap: wrap;
-    }
-
-    .hero-badge {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        background: white;
-        padding: 6px 12px;
-        border-radius: 20px;
-        font-size: 13px;
-        font-weight: 500;
-        box-shadow: var(--shadow-sm);
-        border: 1px solid var(--border-color);
-    }
-
-    .hero-badge-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-    }
-
-    .hero-badge-dot.emerald { background-color: #10b981; }
-    .hero-badge-dot.blue { background-color: #3b82f6; }
-    .hero-badge-dot.red { background-color: #ef4444; }
-
-    .hero-badge strong {
-        font-weight: 700;
-        color: var(--text-main);
-    }
-
-    .list-header-content {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-    }
-
-    .header-subtitle {
-        font-size: 13px;
-        color: var(--text-muted);
-        font-weight: 500;
-        margin-bottom: 4px;
-    }
-
-    .page-shell {
-        margin-bottom: 16px;
-    }
-
-    .page-context-label {
-        font-size: 10px;
-        font-weight: 700;
-        color: #94a3b8;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        margin-bottom: 8px;
-    }
-
-    .page-heading {
-        font-size: 34px;
-        line-height: 1.2;
-        margin-bottom: 8px;
-        font-weight: 700;
-        color: #0f172a;
-    }
-
-    .page-shell .hero-stats {
-        margin-top: 0;
-    }
-
-    .requests-gallery-card {
-        background: var(--bg-surface);
-        border: 1px solid var(--border-color);
-        border-radius: 10px;
-        padding: 0;
-        box-shadow: var(--shadow-sm);
-        overflow: hidden;
-        position: relative;
-    }
-
-    .queue-title {
-        font-size: 1.05rem;
-        font-weight: 600;
-        color: #0f172a;
-        margin: 0;
-    }
-
-    .queue-subtitle {
-        font-size: 12px;
-        color: #94a3b8;
-        margin-top: 4px;
-    }
 </style>
 
 <body>
+    <!-- Top Navigation -->
     <nav class="navbar">
         <div class="nav-left">
             <div class="logo">
-                <i data-feather="grid" class="logo-icon blue-box"></i>
-                <span class="logo-text">Meeting</span>
+                <i data-feather="grid" class="logo-icon"></i>
+                <span>GarmentCost</span>
             </div>
-            <div class="search-bar">
-                <i data-feather="search"></i>
-                <input type="text" id="global-search" placeholder="Search C Number, Customer, or Customer Reference">
-            </div>
-            <div class="nav-links">
-                <a href="https://costing-home.vercel.app/">Home</a>
-                <!-- <a href="https://request-costing.vercel.app/" id="nav-request">Request</a> -->
-                <a href="#" id="nav-awaiting-meeting" class="active-nav">Meeting</a>
-                <a href="#" id="nav-cancel">Cancel</a>
-                <a href="#" id="nav-awaiting-techpack">Complete</a>
-                <a href="#" id="nav-calendar">Calendar</a>
-            </div>
+            <ul class="nav-links">
+                <li><a href="https://costing-home.vercel.app/">Home</a></li>
+                <li><a href="#" id="nav-new-request" class="active">New</a></li>
+                <li><a href="https://revised-costing.vercel.app/" id="nav-revised">Revised</a></li>
+                <li><a href="#" id="nav-calendar">Calendar view</a></li>
+            </ul>
         </div>
         <div class="nav-right">
-            <i data-feather="bell" class="icon-btn"></i>
+            <div class="search-bar">
+                <i data-feather="search"></i>
+                <input type="text" placeholder="Search orders...">
+            </div>
             <div class="profile-container" id="profile-trigger">
                 <div class="profile-pic">
-                    <img id="user-avatar" src="https://ui-avatars.com/api/?name=User&background=333&color=fff" alt="User" />
+                    <img id="user-avatar" src="https://ui-avatars.com/api/?name=User&background=ed8936&color=fff" alt="User" />
                 </div>
                 
                 <!-- Dropdown Menu -->
@@ -999,526 +1112,680 @@
         </div>
     </nav>
 
+    <!-- Main Container -->
     <main class="main-container">
+      <div id="form-section">
+        <!-- Header Section -->
+        <header class="page-header">
+            <div class="title-area">
+                <span class="workflow-badge">
+                    <i data-feather="plus-circle" class="sm-icon"></i> NEW WORKFLOW
+                </span>
+                <h1>Create New Costing Request</h1>
+                <p>Initiate a comprehensive manufacturing costing analysis and production plan.</p>
+            </div>
+            <div class="serial-id-box">
+                <span class="serial-label">C_Number</span>
+                <span class="serial-value"><i data-feather="cpu" class="sm-icon"></i> <span
+                        id="display-id"></span></span>
+            </div>
+        </header>
 
-        <!-- Requests List Container -->
-        <section class="requests-list">
-            <div class="page-shell">
-                <h2 id="table-title" class="page-heading">Meeting</h2>
-                <div class="hero-stats">
-                    <div class="hero-badge hero-badge--awaiting">
-                        <div class="hero-badge-dot emerald"></div>
-                        <span>Meeting</span>
-                        <strong id="heroBadgeAwaiting">0</strong>
+        <form id="costing-form">
+            <!-- Section 1: Core Details -->
+            <section class="form-section">
+                <h2 class="section-title">
+                    <div class="icon-circle text-blue"><i data-feather="info"></i></div>
+                    Step 1: Core Details
+                </h2>
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Reference <span class="required">*</span></label>
+                        <input type="text" name="Reference" required placeholder="Enter reference...">
                     </div>
-                    <div class="hero-badge hero-badge--cancel">
-                        <div class="hero-badge-dot red"></div>
-                        <span>Cancel</span>
-                        <strong id="heroBadgeCancel">0</strong>
+
+                    <div class="input-group">
+                        <label>Customer Type <span class="required">*</span></label>
+                        <select id="customer-type" name="Customer Type" required>
+                            <option value="">Select customer type...</option>
+                            <option value="PIPELINE">PIPELINE</option>
+                            <option value="INTERNAL">INTERNAL</option>
+                        </select>
                     </div>
-                    <div class="hero-badge hero-badge--complete">
-                        <div class="hero-badge-dot blue"></div>
-                        <span>Complete</span>
-                        <strong id="heroBadgeComplete">0</strong>
+
+                    <div class="input-group" id="internal-customer-group" style="display: none;">
+                        <label>Customer <span class="required">*</span></label>
+                        <div class="combobox-container w-full relative" id="combo-customer">
+                            <input type="text" autocomplete="off" name="Customer"
+                                placeholder="Type or select customer...">
+                            <i data-feather="chevron-down" class="combo-icon"></i>
+                            <ul class="combo-dropdown" style="display: none;"></ul>
+                        </div>
+                    </div>
+
+                    <div class="input-group" id="pipeline-customer-group" style="display: none;">
+                        <label>Customer <span class="required">*</span></label>
+                        <input type="text" id="pipeline-customer-input" placeholder="Enter pipeline customer...">
+                    </div>
+                    <div class="input-group">
+                        <label>Customer Department <span class="required">*</span></label>
+                        <div class="combobox-container w-full relative" id="combo-department">
+                            <input type="text" autocomplete="off" name="Customer Department" required
+                                placeholder="Type or select department...">
+                            <i data-feather="chevron-down" class="combo-icon"></i>
+                            <ul class="combo-dropdown" style="display: none;"></ul>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Sample Type <span class="required">*</span></label>
+                        <input type="text" name="Sample Type" value="Initial" required readonly class="bg-gray-50">
+                    </div>
+                    <div class="input-group">
+                        <label>Season <span class="required">*</span></label>
+                        <div class="combobox-container w-full relative" id="combo-season">
+                            <input type="text" autocomplete="off" name="TKL Season" required
+                                placeholder="Type or select season...">
+                            <i data-feather="chevron-down" class="combo-icon"></i>
+                            <ul class="combo-dropdown" style="display: none;"></ul>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Costing Expected Date <span class="required">*</span></label>
+                        <input type="date" name="Costing_RD" required>
                     </div>
                 </div>
-            </div>
 
-            <div class="requests-gallery-card">
-                <div class="list-header">
-                    <div class="list-header-content">
-                        <h3 class="queue-title">Upload History &amp; Queue</h3>
-                        <p class="queue-subtitle">Managing current production readiness items</p>
-                    </div>
-                    <div class="list-header-actions">
-                        <button type="button" class="header-action-btn filter-data">
-                            <i data-feather="filter"></i>
-                            <span>Filter Data</span>
-                        </button>
-                        <button type="button" class="header-action-btn export-btn" id="btn-export-excel">
-                            <i data-feather="download"></i>
-                            <span>Export</span>
-                        </button>
-                    </div>
+            </section>
+
+            <!-- Section 2: Main Fabric -->
+            <section class="form-section mt-4">
+                <h2 class="section-title">
+                    <div class="icon-circle text-blue"><i data-feather="package"></i></div>
+                    Step 2: Main Fabric
+                </h2>
+                <div class="input-group mb-4">
+                    <label>Type <span class="required">*</span></label>
+                    <select id="fabric-type-select" required>
+                        <option value="">Select type...</option>
+                        <option value="CDL">CDL</option>
+                        <option value="External">External</option>
+                    </select>
                 </div>
 
-                <!-- Advanced Filter Modal -->
-                <div id="filter-bar" class="filter-bar">
-                    <div class="filter-modal-window">
-                        <h3 class="filter-modal-title">Advanced Filter</h3>
-                        <div class="filter-grid">
-                            <div class="filter-group">
-                                <label>C Number</label>
-                                <div class="custom-select" id="select-C_Number">
-                                    <div class="select-input-wrapper" onclick="toggleDropdown('C_Number')">
-                                        <input type="text" placeholder="Search or select ID..."
-                                            onclick="openDropdown('C_Number'); event.stopPropagation()"
-                                            onkeyup="filterOptions('C_Number', this.value)">
-                                        <i data-feather="chevron-down" class="toggle-icon"></i>
-                                    </div>
-                                    <div class="options-dropdown" id="dropdown-C_Number"></div>
-                                </div>
-                            </div>
-
-                            <div class="filter-group">
-                                <label>Customer Reference</label>
-                                <div class="custom-select" id="select-Customer_Ref">
-                                    <div class="select-input-wrapper" onclick="toggleDropdown('Customer_Ref')">
-                                        <input type="text" placeholder="Search or select Customer Reference..."
-                                            onclick="openDropdown('Customer_Ref'); event.stopPropagation()"
-                                            onkeyup="filterOptions('Customer_Ref', this.value)">
-                                        <i data-feather="chevron-down" class="toggle-icon"></i>
-                                    </div>
-                                    <div class="options-dropdown" id="dropdown-Customer_Ref"></div>
-                                </div>
-                            </div>
-
-                            <div class="filter-group">
-                                <label>Customer</label>
-                                <div class="custom-select" id="select-Customer">
-                                    <div class="select-input-wrapper" onclick="toggleDropdown('Customer')">
-                                        <input type="text" placeholder="Search or select Customer..."
-                                            onclick="openDropdown('Customer'); event.stopPropagation()"
-                                            onkeyup="filterOptions('Customer', this.value)">
-                                        <i data-feather="chevron-down" class="toggle-icon"></i>
-                                    </div>
-                                    <div class="options-dropdown" id="dropdown-Customer"></div>
-                                </div>
-                            </div>
-
-                            <div class="filter-group">
-                                <label>PL Name</label>
-                                <div class="custom-select" id="select-PL_Name">
-                                    <div class="select-input-wrapper" onclick="toggleDropdown('PL_Name')">
-                                        <input type="text" placeholder="Search or select PL..."
-                                            onclick="openDropdown('PL_Name'); event.stopPropagation()"
-                                            onkeyup="filterOptions('PL_Name', this.value)">
-                                        <i data-feather="chevron-down" class="toggle-icon"></i>
-                                    </div>
-                                    <div class="options-dropdown" id="dropdown-PL_Name"></div>
-                                </div>
-                            </div>
-
-                            <div class="filter-group">
-                                <label>Status</label>
-                                <div class="custom-select" id="select-Status">
-                                    <div class="select-input-wrapper" onclick="toggleDropdown('Status')">
-                                        <input type="text" placeholder="Search or select Status..."
-                                            onclick="openDropdown('Status'); event.stopPropagation()"
-                                            onkeyup="filterOptions('Status', this.value)">
-                                        <i data-feather="chevron-down" class="toggle-icon"></i>
-                                    </div>
-                                    <div class="options-dropdown" id="dropdown-Status"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="filter-footer">
-                            <button class="btn-secondary" type="button" id="btn-filter-cancel">Cancel</button>
-                            <button class="btn-secondary" type="button" onclick="resetFilters()">Clear Filters</button>
-                            <button class="btn-primary" type="button" onclick="applyFilters(); closeFilterModal();">Apply Filters</button>
-                        </div>
+                <div id="fabric-addons-section" style="display:none;">
+                    <div class="input-group mb-4">
+                        <button type="button" id="add-fabric-row-btn" class="btn-outline-blue">+ Add Ons</button>
                     </div>
-                </div>
-                <div class="table-card">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>C Number</th>
-                                <th>Customer Reference</th>
-                                <th>Customer</th>
-                                <th>PL Name</th>
-                                <th>Costing Expected Date</th>
-                                <th>Status</th>
-                                <th>Meeting Date</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="table-body">
-                            <!-- Filled by JS -->
-                            <tr>
-                                <td colspan="8" style="text-align:center;">Loading data...</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <div class="table-footer">
-                        <div style="display: flex; align-items: center; gap: 16px;">
-                            <span id="total-requests">Total Requests: 0</span>
-                            <span id="page-info" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">Page 1 of 1</span>
-                        </div>
-                        <div class="pagination">
-                            <button class="btn-page" id="btn-prev-page" disabled>Previous</button>
-                            <button class="btn-page" id="btn-next-page" disabled>Next</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Calendar View Section -->
-        <section class="calendar-section" id="calendar-section"
-            style="display: none; margin-bottom: 32px; background: white; padding: 24px; border-radius: 8px; box-shadow: var(--shadow-sm);">
-            <div class="calendar-header"
-                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-                <button class="btn-outline-blue" id="cal-prev-btn" style="padding: 6px 12px;">&lt; Previous</button>
-                <h2 id="cal-month-title" style="margin: 0; font-size: 20px;">Month Year</h2>
-                <button class="btn-outline-blue" id="cal-next-btn" style="padding: 6px 12px;">Next &gt;</button>
-            </div>
-            <div
-                style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-weight: bold; margin-bottom: 10px; color: var(--text-muted); padding-bottom: 8px; border-bottom: 1px solid var(--border-color);">
-                <div>Sun</div>
-                <div>Mon</div>
-                <div>Tue</div>
-                <div>Wed</div>
-                <div>Thu</div>
-                <div>Fri</div>
-                <div>Sat</div>
-            </div>
-            <div id="calendar-grid"
-                style="display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 100px; gap: 8px; text-align: left;">
-                <!-- Calendar cells rendered here via JS -->
-            </div>
-        </section>
-    </main>
-
-    <!-- Calendar Day Requests Modal -->
-    <div class="modal-backdrop" id="calendar-day-modal" style="display: none;">
-        <div class="modal-window">
-            <div class="modal-header">
-                <h2 id="calendar-day-title" style="font-size: 1.1rem; font-weight: 600;">Requests for Date</h2>
-                <button class="close-btn" id="close-calendar-day-btn">&times;</button>
-            </div>
-            <div class="modal-body" id="calendar-day-content">
-                <!-- Details injected here -->
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-secondary"
-                    onclick="document.getElementById('calendar-day-modal').style.display='none';">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Details/Edit Modal -->
-    <div class="modal-backdrop" id="request-modal" style="display: none;">
-        <div class="modal-window">
-            <div class="modal-header">
-                <h2>Request Details</h2>
-                <button class="close-btn" id="modal-close">&times;</button>
-            </div>
-            <div class="modal-body">
-                <form id="edit-form">
-                    <input type="hidden" id="edit-row-index">
-                    <div class="fabric-table-wrap" id="fabric-table-wrap">
-                        <div class="fabric-table-toolbar">
-                            <span class="fabric-table-title">Fabric Details</span>
-                            <div class="fabric-col-actions">
-                                <button type="button" class="fabric-col-btn" id="fabric-remove-col-btn"
-                                    title="Remove option" onclick="removeFabricColumn()">-</button>
-                                <button type="button" class="fabric-col-btn" id="fabric-add-col-btn"
-                                    title="Add option" onclick="addFabricColumn()">+</button>
-                            </div>
-                        </div>
+                    <div class="fabric-table-wrapper">
                         <table class="fabric-table">
                             <thead>
-                                <tr id="fabric-table-head"></tr>
+                                <tr>
+                                    <th>opt</th>
+                                    <th>Type</th>
+                                    <th>Fabric</th>
+                                    <th>Header</th>
+                                    <th>GMs</th>
+                                    <th>Composition</th>
+                                    <th>Width</th>
+                                <th>Action</th>
+                                </tr>
                             </thead>
                             <tbody id="fabric-table-body"></tbody>
                         </table>
                     </div>
-                    <div class="form-list" id="modal-details-list">
-                        <!-- Details injected here -->
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <!-- Group 1: Edit Mode Actions -->
-                <div id="edit-actions" style="display: none; gap: 8px; width: 100%; justify-content: flex-end;">
-                    <button type="button" class="btn-secondary" id="btn-cancel-edit"
-                        onclick="cancelEditMode()">Discard</button>
-                    <button type="button" class="btn-primary" id="btn-save" onclick="saveEdit()">Save Changes</button>
                 </div>
 
-                <!-- Group 2: Main View Actions -->
-                <div id="main-actions" style="display: flex; gap: 8px; width: 100%; justify-content: flex-end;">
+            </section>
 
-                    <!-- Pre-Process Toggle State -->
-                    <div id="process-toggle-group" style="display: flex; gap: 8px;">
-                        <button type="button" class="btn-primary" id="btn-process-toggle"
-                            onclick="toggleProcessMenu()">Proceed</button>
-                        <button type="button" class="btn-secondary" id="btn-close-main"
-                            onclick="closeModal()">Close</button>
-                    </div>
+            <!-- Section 3: Additional Details -->
+            <section class="form-section mt-4">
+                <h2 class="section-title">
+                    <div class="icon-circle text-blue"><i data-feather="file-text"></i></div>
+                    Step 3: Additional Details
+                </h2>
 
-                    <!-- Post-Process Choice State -->
-                    <div id="process-nested-menu" style="display: none; gap: 8px; align-items: center;">
-                        <button type="button" class="btn-outline-blue" id="btn-edit" onclick="enableEditMode()"
-                            style="padding: 10px 16px; border-radius: 8px; font-weight: 600;">Edit</button>
-                        <button type="button" class="btn-danger"
-                            style="background-color: #ef4444; border: none; color: white; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;"
-                            id="btn-cancel" onclick="updateStatus('Cancel')">Not Proceed</button>
-                        <button type="button" class="btn-primary"
-                            style="background-color: #10b981; border: none; color: white;" id="btn-process"
-                            onclick="updateStatus('Awaiting Techpack')">Submit</button>
-                    </div>
-
+                <div class="input-group mt-4">
+                    <label>Block Details</label>
+                    <textarea name="Block Details" placeholder="Enter block details here..." rows="3"></textarea>
                 </div>
-            </div>
-            <!-- Scripts for Process toggle menu -->
-            <script>
-                function toggleProcessMenu() {
-                    document.getElementById('process-toggle-group').style.display = 'none';
-                    document.getElementById('process-nested-menu').style.display = 'flex';
-                }
-                function resetProcessMenu() {
-                    const group = document.getElementById('process-toggle-group');
-                    const menu = document.getElementById('process-nested-menu');
-                    if (group) group.style.display = 'flex';
-                    if (menu) menu.style.display = 'none';
-                }
-            </script>
+
+                <div class="input-group mt-4">
+                    <label>Remarks</label>
+                    <textarea name="Remarks" placeholder="Enter detailed remarks here..." rows="4"></textarea>
+                </div>
+
+                <div class="input-group mt-4">
+                    <label>CADs Attachment</label>
+                    <div class="upload-zone" id="upload-zone" style="cursor:pointer;">
+                        <i data-feather="upload-cloud" class="upload-icon"></i>
+                        <p class="upload-text"><strong id="upload-label">Click to upload CAD files</strong> or drag and
+                            drop</p>
+                        <p class="upload-subtext" id="upload-subtext">DXF, DWG or PDF (Max 50MB)</p>
+
+                        <input type="file" id="cad-file" style="display:none" accept=".dxf,.dwg,.pdf" multiple>
+
+                        <div class="or-divider" onclick="event.stopPropagation()"><span>OR</span></div>
+                        <input type="text" id="cad-url" name="Attachment_URL" class="url-input"
+                            placeholder="Paste CAD URL/Link" onclick="event.stopPropagation()">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Meeting -->
+            <section class="form-section mt-4">
+                <h2 class="section-title">
+                    <div class="icon-circle text-blue"><i data-feather="users"></i></div>
+                    Step 4: Meeting Strategy
+                </h2>
+
+                <div class="input-group mb-4">
+                    <label>Meeting Type</label>
+                    <div class="button-group-tabs" id="meeting-tabs">
+                        <button type="button" class="tab-btn active" data-target="meeting-direct">Direct</button>
+                        <button type="button" class="tab-btn" data-target="meeting-brainstorming"><i
+                                data-feather="check-circle" class="sm-icon"></i> Handing over</button>
+                    </div>
+                </div>
+
+                <div id="meeting-brainstorming-container" class="mt-4" style="display: none;">
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Meeting Date <span class="required">*</span></label>
+                            <input type="date" id="meeting-date" name="Meeting Date">
+                        </div>
+                        <div class="input-group">
+                            <label>Meeting Time <span class="required">*</span></label>
+                            <input type="time" id="meeting-time" name="Meeting Time">
+                        </div>
+                    </div>
+                    <div class="grid-2 mt-4">
+                        <div class="input-group">
+                            <label>Meeting Notes</label>
+                            <textarea id="meeting-notes-brainstorming" placeholder="Discussed critical points..."
+                                rows="3"></textarea>
+                        </div>
+                        <div>
+                            <div class="input-group">
+                                <label>Assign Attendees (Search or type email)</label>
+                                <div class="combobox-container w-full relative" id="combo-attendees">
+                                    <input type="text" autocomplete="off" id="attendees-search-input"
+                                        placeholder="Type name or email, press Enter...">
+                                    <i data-feather="search" class="combo-icon"></i>
+                                    <ul class="combo-dropdown" style="display: none;"></ul>
+                                </div>
+                                <button type="button" id="add-attendees-custom-btn" class="btn-outline-blue mt-2"
+                                    style="width:100%; justify-content:center; display:none;">+ Add Typed Email</button>
+                            </div>
+
+                            <div class="input-group mt-2">
+                                <label>Selected Attendees:<span class="required">*</span></label>
+                                <div id="attendees-tags" class="attendees-tags p-2 border rounded bg-gray-50 min-h-40">
+                                    <!-- Tags injected here -->
+                                </div>
+                                <input type="hidden" id="attendees-hidden-input" name="Meeting attendees">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="meeting-direct-container" class="mt-4">
+                    <div class="input-group">
+                        <!-- Direct meeting notes removed per request -->
+                        <p class="text-muted" style="margin-top: 10px; font-style: italic; color: #64748b;">Direct
+                            execution chosen. No meeting attendees or notes required.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Assignment -->
+            <section class="form-section mt-4 pb-24">
+                <h2 class="section-title">
+                    <div class="icon-circle text-blue"><i data-feather="user-plus"></i></div>
+                    Step 5: Assignment & Status
+                </h2>
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Assign PL (Search or type email)</label>
+                        <div class="combobox-container w-full relative" id="combo-pl">
+                            <input type="text" autocomplete="off" id="pl-search-input"
+                                placeholder="Type name or email, press Enter to add...">
+                            <i data-feather="search" class="combo-icon"></i>
+                            <ul class="combo-dropdown" style="display: none;"></ul>
+                        </div>
+                        <button type="button" id="add-pl-custom-btn" class="btn-outline-blue mt-2"
+                            style="width:100%; justify-content:center; display:none;">+ Add Typed Email</button>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Selected Assignees (PL):<span class="required">*</span></label>
+                        <div id="pl-tags" class="attendees-tags p-2 border rounded bg-gray-50 min-h-40">
+                            <!-- Tags injected here -->
+                        </div>
+                        <input type="hidden" id="pl-hidden-input" name="PL_Name">
+                    </div>
+
+                    <div class="input-group mt-2">
+                        <label>Assign Accessory (Search or type email)</label>
+                        <div class="combobox-container w-full relative" id="combo-accessory">
+                            <input type="text" autocomplete="off" id="accessory-search-input"
+                                placeholder="Type name or email, press Enter to add...">
+                            <i data-feather="search" class="combo-icon"></i>
+                            <ul class="combo-dropdown" style="display: none;"></ul>
+                        </div>
+                    </div>
+
+                    <div class="input-group mt-2">
+                        <label>Selected Accessory:</label>
+                        <div id="accessory-tags" class="attendees-tags p-2 border rounded bg-gray-50 min-h-40">
+                            <!-- Tags injected here -->
+                        </div>
+                        <input type="hidden" id="accessory-hidden-input" name="Accessory_Name">
+                    </div>
+
+                    <div class="input-group mt-4" style="grid-column: 1 / -1;">
+                        <label>Current Status</label>
+                        <div class="status-indicator" id="dynamic-status-display">
+                            Awaiting Techpack
+                        </div>
+                        <input type="hidden" id="dynamic-status-input" name="Status" value="Awaiting Techpack">
+                    </div>
+                </div>
+            </section>
+        </form>
+      </div>
+
+      <!-- Calendar View Section -->
+      <div class="calendar-section" id="calendar-section"
+        style="display: none; margin-bottom: 32px; background: white; padding: 24px; border-radius: 8px; box-shadow: var(--shadow-sm);">
+        <div class="calendar-header"
+          style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+          <button class="btn-primary" id="cal-prev-btn" style="padding: 6px 12px; background:white; color:var(--primary); border: 1px solid var(--primary);">&lt; Previous</button>
+          
+          <div style="text-align: center;">
+             <h2 id="cal-month-title" style="margin: 0; font-size: 20px;">Month Year</h2>
+             <div id="cal-total-requests" style="font-size: 13px; color: var(--text-muted); font-weight: 500; margin-top: 4px;">Total: 0</div>
+          </div>
+
+          <button class="btn-primary" id="cal-next-btn" style="padding: 6px 12px; background:white; color:var(--primary); border: 1px solid var(--primary);">Next &gt;</button>
         </div>
+        <div
+          style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-weight: bold; margin-bottom: 10px; color: var(--text-muted); padding-bottom: 8px; border-bottom: 1px solid var(--border-color);">
+          <div>Sun</div>
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+          <div>Sat</div>
+        </div>
+        <div id="calendar-grid"
+          style="display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 100px; gap: 8px; text-align: left;">
+          <!-- Calendar cells rendered here via JS -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Calendar Day Requests Modal -->
+    <div class="modal" id="calendar-day-modal"
+      style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+      <div class="card"
+        style="width: 400px; padding: 24px; background: white; border-radius: 8px; max-height: 80vh; overflow-y: auto;">
+        <h3 id="calendar-day-title" style="margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+          Requests for Date</h3>
+        <div id="calendar-day-content" style="line-height: 1.6; font-size: 14px; margin-bottom: 24px;">
+          <!-- Populated via JS -->
+        </div>
+        <div style="display: flex; justify-content: flex-end;">
+          <button class="btn-outline-blue" id="close-calendar-day-btn" style="padding: 8px 16px; background:white; border:1px solid var(--border-color); border-radius:6px; cursor:pointer;">Close</button>
+        </div>
+      </div>
     </div>
 
+    <!-- Details Modal -->
+    <div class="modal" id="details-modal"
+      style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
+      <div class="card"
+        style="width: 500px; padding: 24px; background: white; border-radius: 8px; max-height: 80vh; overflow-y: auto;">
+        <h3 style="margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">Request Details</h3>
+        <div id="details-content" style="line-height: 1.6; font-size: 14px; margin-bottom: 24px;">
+          <!-- Populated via JS -->
+        </div>
+        <div style="display: flex; justify-content: flex-end;">
+          <button class="btn-outline-blue" id="close-details-btn" style="padding: 8px 16px; background:white; border:1px solid var(--border-color); border-radius:6px; cursor:pointer;">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Sticky Footer -->
+    <div class="sticky-footer" id="main-footer">
+        <div class="footer-left">
+            <div class="status-badge success">
+                <i data-feather="check-circle" class="sm-icon"></i> OK to Proceed
+            </div>
+            <span class="autosave-text" id="status-text">Ready to save</span>
+        </div>
+        <div class="footer-right">
+            <!-- <button type="button" class="btn-secondary" id="draft-btn">Save Draft</button> -->
+            <button type="button" class="btn-primary" id="submit-btn" onclick="submitRequest()">
+                Submit Request <i data-feather="send" class="sm-icon"></i>
+            </button>
+        </div>
+    </div>
+    <!-- Initialization via Feather Icons -->
     <script>
         feather.replace();
+
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZ4f9sdtoTb2Ps0E5Q8NX1FV7qhfJXEx-AzazDqZLfsnkfKhV3xqEMBPVGdTYuWh8TSg/exec";
 
-        let globalData = [];
-        let filteredData = [];
-        let activeViewMode = 'Awaiting Meeting';
-        let detailFieldsForTable = [];
-        let currentPage = 1;
-        const rowsPerPage = 10;
-        let globalSearchText = "";
-        let activeFilters = {
-            "C_Number": [],
-            "Customer_Ref": [],
-            "Customer": [],
-            "PL_Name": [],
-            "Status": []
+        // Données par défaut
+        const DEFAULT_DATA = {
+            customer: ["Zara", "H&M", "Uniqlo"],
+            department: ["Menswear", "Womenswear", "Kids"],
+            season: ["SS25", "AW25", "SS26", "AW26"],
+            cdlfabric: ["Cotton 100% Jersey", "Polyester Blend 220g", "Denim 12oz"],
+            pl: ["Vishal", "Kavita", "Divya", "Niven", "Karishma", "Deepa", "Khoshila", "Gaveena", "Jason", "Khushboo", "Deivayanai", "Dravish", "Bharti", "Yvanof", "Selvanee", "Nazima", "Kevin"],
+            plEmails: {},
+            accessory: ["Vishal", "Kavita", "Divya", "Niven", "Karishma", "Deepa"],
+            accessoryEmails: {}
         };
 
-        const DETAIL_FIELDS = [
-            "C_Number", "Customer_Ref", "Customer", "Customer_Department", "Season",
-            "PL_Name", "Acc_Name", "Status",
-            "Req_Date", "Created By", "Req_Remarks", "Attachments"
-        ];
-        const FABRIC_TABLE_COLUMNS = [
-            { key: "opt", label: "OPT", aliases: ["Opt", "OPT", "Option"] },
-            { key: "type", label: "Type", aliases: ["Type", "Fabric Type"] },
-            { key: "fabric", label: "Fabric", aliases: ["Fabric", "Main Fabric", "Main_Fabric"] },
-            { key: "gms", label: "GMS", aliases: ["GMS", "Gsm", "GSM"] },
-            { key: "composition", label: "Composition", aliases: ["Composition", "Comp"] },
-            { key: "width", label: "Width", aliases: ["Width", "Fabric Width"] },
-            { key: "header", label: "Header", aliases: ["Header", "Fabric Header", "Fabric_Header"] }
-        ];
-        const FABRIC_OPT_LABELS = ["A", "B", "C", "D", "E", "F", "G"];
-        let visibleFabricRows = [];
+        // État global
+        let CLOUD_DATA = { ...DEFAULT_DATA };
+        let selectedPLs = [];
+        let selectedAccessories = [];
+        let selectedAttendees = [];
+        let selectedCadFiles = [];
+        let lastCNumberFromSheet = null;
+        let isSubmitting = false; // Sécurité anti-double clic et multi-utilisateur
 
-        document.addEventListener("DOMContentLoaded", () => {
+        // --- INITIALISATION ---
+        let requestsRows = [];
+        let calendarLoaded = false;
+        let calCurrentDate = new Date();
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            setupNavigation();
+            await loadCloudData();
+            setupCNumber();
+            setupCadAttachment();
+            setupNoPastDateConstraints();
+            setupCustomerTypeToggle();
+
+            setupCombobox('combo-customer', 'customer');
+            setupCombobox('combo-department', 'department');
+            setupCombobox('combo-season', 'season');
+            setupFabricAddOnsTable();
+
+            setupPLCombobox('combo-pl', 'pl');
+            setupAccessoryCombobox('combo-accessory', 'accessory');
+            setupAttendeesCombobox('combo-attendees', 'pl');
+
+            setupMeetingTabs();
             setupUserSession();
-            fetchData();
-
-            // Pagination listeners
-            const btnPrev = document.getElementById("btn-prev-page");
-            const btnNext = document.getElementById("btn-next-page");
-
-            if (btnPrev) {
-                btnPrev.addEventListener("click", () => {
-                    if (currentPage > 1) {
-                        currentPage--;
-                        renderTable();
-                    }
-                });
-            }
-            if (btnNext) {
-                btnNext.addEventListener("click", () => {
-                    const totalPages = Math.ceil(filteredData.length / rowsPerPage);
-                    if (currentPage < totalPages) {
-                        currentPage++;
-                        renderTable();
-                    }
-                });
-            }
-
-            // Search event
-            const searchInput = document.getElementById("global-search");
-            searchInput.addEventListener("input", (e) => {
-                globalSearchText = e.target.value.trim().toLowerCase();
-                applyFilters();
-            });
-
-            document.getElementById("modal-close").addEventListener("click", closeModal);
-            const filterBtn = document.querySelector(".filter-data");
-            const filterBar = document.getElementById("filter-bar");
-            filterBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                filterBar.classList.add("active");
-            });
-            if (filterBar) {
-                filterBar.addEventListener("click", (e) => {
-                    if (e.target === filterBar) closeFilterModal();
-                });
-            }
-            const filterModalWindow = document.querySelector(".filter-modal-window");
-            if (filterModalWindow) {
-                filterModalWindow.addEventListener("click", (e) => e.stopPropagation());
-            }
-            const filterCancelBtn = document.getElementById("btn-filter-cancel");
-            if (filterCancelBtn) filterCancelBtn.addEventListener("click", closeFilterModal);
-
-            document.addEventListener("click", (event) => {
-                if (!event.target.closest('.custom-select')) {
-                    document.querySelectorAll('.options-dropdown').forEach(d => d.classList.remove('show'));
-                }
-            });
-
-            const exportBtn = document.getElementById("btn-export-excel");
-            if (exportBtn) {
-                exportBtn.addEventListener("click", exportFilteredToExcel);
-            }
-
-            // Navbar listeners
-            document.getElementById("nav-awaiting-meeting").addEventListener("click", (e) => { e.preventDefault(); document.querySelector('.requests-list').style.display = 'block'; document.getElementById('calendar-section').style.display = 'none'; fetchData("Awaiting Meeting", e.target); });
-            document.getElementById("nav-cancel").addEventListener("click", (e) => { e.preventDefault(); document.querySelector('.requests-list').style.display = 'block'; document.getElementById('calendar-section').style.display = 'none'; fetchData("Cancel", e.target); });
-            document.getElementById("nav-awaiting-techpack").addEventListener("click", (e) => { e.preventDefault(); document.querySelector('.requests-list').style.display = 'block'; document.getElementById('calendar-section').style.display = 'none'; fetchData("Awaiting Techpack", e.target); });
-
-            const navCalendar = document.getElementById("nav-calendar");
-            if (navCalendar) {
-                navCalendar.addEventListener("click", async (e) => {
-                    e.preventDefault();
-                    document.querySelectorAll(".nav-links a").forEach(a => a.classList.remove("active-nav"));
-                    navCalendar.classList.add("active-nav");
-                    document.querySelector('.requests-list').style.display = 'none';
-                    document.getElementById('calendar-section').style.display = 'block';
-
-                    document.getElementById("table-title").innerText = "Loading Calendar...";
-                    try {
-                        const fetchAll = async () => {
-                            const res = await fetch(APPS_SCRIPT_URL, {
-                                method: 'POST',
-                                body: JSON.stringify({ 
-                                    action: 'get_all', 
-                                    statusFilter: ["Awaiting Meeting", "Cancel", "Awaiting Techpack"] 
-                                }),
-                                headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-                            });
-                            const result = await res.json();
-                            return result.status === 'success' ? result.data : [];
-                        };
-
-                        const allData = await fetchAll();
-                        globalData = allData.reverse();
-                        updateHeroBadges();
-                        
-                        const getStatus = (r) => String(rowStatusSafe(r)).trim().toLowerCase();
-                        const techpackData = globalData.filter(r => getStatus(r) === "awaiting techpack");
-                        
-                        renderCalendar(techpackData);
-                        document.getElementById("table-title").innerText = "Calendar View";
-                    } catch (err) {
-                        console.error(err);
-                        document.getElementById("table-title").innerText = "Calendar Load Error";
-                    }
-                });
-            }
         });
 
-        function rowStatusSafe(r) {
-            return r.status || r.Status || (r.raw && r.raw.Status) || "";
+        function getLocalTodayIsoDate() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
         }
 
-        function updateHeroBadges() {
-            const awaitingCount = globalData.filter(r => String(rowStatusSafe(r)).trim().toLowerCase() === "awaiting meeting").length;
-            const cancelCount = globalData.filter(r => String(rowStatusSafe(r)).trim().toLowerCase() === "cancel").length;
-            const completeCount = globalData.filter(r => String(rowStatusSafe(r)).trim().toLowerCase() === "awaiting techpack").length;
-
-            if (document.getElementById("heroBadgeAwaiting")) document.getElementById("heroBadgeAwaiting").innerText = awaitingCount;
-            if (document.getElementById("heroBadgeCancel")) document.getElementById("heroBadgeCancel").innerText = cancelCount;
-            if (document.getElementById("heroBadgeComplete")) document.getElementById("heroBadgeComplete").innerText = completeCount;
+        function setupNoPastDateConstraints() {
+            const todayIso = getLocalTodayIsoDate();
+            document.querySelectorAll('input[type="date"]').forEach((dateInput) => {
+                dateInput.min = todayIso;
+            });
         }
 
-        function getStatusDisplayLabel(statusValue) {
-            const statusMap = {
-                "awaiting meeting": "Meeting",
-                "cancel": "Cancel",
-                "awaiting techpack": "Complete"
+        function setupCustomerTypeToggle() {
+            const customerTypeSelect = document.getElementById("customer-type");
+            const internalGroup = document.getElementById("internal-customer-group");
+            const pipelineGroup = document.getElementById("pipeline-customer-group");
+            const internalCustomerInput = document.querySelector('#combo-customer input[name="Customer"]');
+            const pipelineCustomerInput = document.getElementById("pipeline-customer-input");
+            if (!customerTypeSelect || !internalGroup || !pipelineGroup || !internalCustomerInput || !pipelineCustomerInput) return;
+
+            const syncVisibility = () => {
+                const selectedType = customerTypeSelect.value;
+                const isInternal = selectedType === "INTERNAL";
+                const isPipeline = selectedType === "PIPELINE";
+
+                internalGroup.style.display = isInternal ? "flex" : "none";
+                pipelineGroup.style.display = isPipeline ? "flex" : "none";
+
+                internalCustomerInput.required = isInternal;
+                pipelineCustomerInput.required = isPipeline;
+
+                if (!isInternal) internalCustomerInput.value = "";
+                if (!isPipeline) pipelineCustomerInput.value = "";
             };
-            const normalized = String(statusValue || "").trim().toLowerCase();
-            return statusMap[normalized] || statusValue;
+
+            customerTypeSelect.addEventListener("change", syncVisibility);
+            syncVisibility();
         }
 
-        async function fetchData(statusFilter = 'Awaiting Meeting', targetElement = null) {
-            // Update UI State
-            activeViewMode = statusFilter;
-            const target = targetElement || document.getElementById("nav-awaiting-meeting");
-            document.querySelectorAll(".nav-links a").forEach(a => a.classList.remove("active-nav"));
-            if (target) target.classList.add("active-nav");
-            document.getElementById("table-title").innerText = getStatusDisplayLabel(statusFilter);
+        function setupFabricAddOnsTable() {
+            const tableBody = document.getElementById("fabric-table-body");
+            const addBtn = document.getElementById("add-fabric-row-btn");
+            const typeSelect = document.getElementById("fabric-type-select");
+            const section = document.getElementById("fabric-addons-section");
+            if (!tableBody || !addBtn || !typeSelect || !section) return;
+            const maxFabricRows = 7;
+            const optLabels = ["A", "B", "C", "D", "E", "F", "G"];
 
-            document.getElementById("table-body").innerHTML = '<tr><td colspan="8" style="text-align:center;">Loading data from database...</td></tr>';
+            const createTypeOptions = (selectedValue = "") => {
+                return `
+                    <option value="">Select...</option>
+                    <option value="CDL" ${selectedValue === "CDL" ? "selected" : ""}>CDL</option>
+                    <option value="External" ${selectedValue === "External" ? "selected" : ""}>External</option>
+                `;
+            };
 
-            try {
-                const response = await fetch(APPS_SCRIPT_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({ 
-                        action: 'get_all', 
-                        statusFilter: ["Awaiting Meeting", "Cancel", "Awaiting Techpack"] 
-                    }),
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+            const refreshOptLabels = () => {
+                const rows = tableBody.querySelectorAll("tr");
+                rows.forEach((row, index) => {
+                    const chip = row.querySelector(".fabric-opt-chip");
+                    if (chip) chip.textContent = optLabels[index] || "";
                 });
-                
-                const res = await response.json();
-                if (res.status === 'success' && res.data) {
-                    globalData = res.data.reverse(); // Newest first
-                    updateHeroBadges();
-                    applyFilters(); 
-                    populateFilterOptions();
+                addBtn.disabled = rows.length >= maxFabricRows;
+            };
+
+            const addRow = (prefillType = "") => {
+                if (tableBody.children.length >= maxFabricRows) {
+                    return;
                 }
-                
-            } catch (err) {
-                console.error("Failed to fetch", err);
-                document.getElementById("table-body").innerHTML = '<tr><td colspan="8">Failed to fetch data... Verify APPS_SCRIPT_URL.</td></tr>';
-            }
-        }
-        function initIcons() { feather.replace(); }
+                const row = document.createElement("tr");
+                const rowType = prefillType || typeSelect.value || "";
+                const optLabel = optLabels[tableBody.children.length] || "";
+                row.innerHTML = `
+                    <td><span class="fabric-opt-chip">${optLabel}</span></td>
+                    <td><select class="fabric-row-type">${createTypeOptions(rowType)}</select></td>
+                    <td><input type="text" class="fabric-row-fabric" placeholder="Fabric"></td>
+                    <td><input type="text" class="fabric-row-header" placeholder="Header"></td>
+                    <td><input type="text" class="fabric-row-gms" placeholder="GMs"></td>
+                    <td><input type="text" class="fabric-row-composition" placeholder="Composition"></td>
+                    <td><input type="text" class="fabric-row-width" placeholder="Width"></td>
+                    <td><button type="button" class="fabric-row-remove-btn" title="Remove row">x</button></td>
+                `;
+                const removeBtn = row.querySelector(".fabric-row-remove-btn");
+                if (removeBtn) {
+                    removeBtn.addEventListener("click", () => {
+                        row.remove();
+                        refreshOptLabels();
+                    });
+                }
+                tableBody.appendChild(row);
+                refreshOptLabels();
+            };
 
-        function toggleDropdown(fieldId) {
-            const dropdown = document.getElementById(`dropdown-${fieldId.replace(' ', '_')}`);
-            // Fermer les autres dropdowns
-            document.querySelectorAll('.options-dropdown').forEach(d => {
-                if (d !== dropdown) d.classList.remove('show');
+            addBtn.addEventListener("click", () => {
+                if (tableBody.children.length >= maxFabricRows) return;
+                addRow(typeSelect.value);
             });
-            dropdown.classList.toggle('show');
-        }
-
-        function openDropdown(fieldId) {
-            const dropdown = document.getElementById(`dropdown-${fieldId.replace(' ', '_')}`);
-            document.querySelectorAll('.options-dropdown').forEach(d => {
-                if (d !== dropdown) d.classList.remove('show');
+            typeSelect.addEventListener("change", () => {
+                section.style.display = typeSelect.value ? "block" : "none";
+                const rows = tableBody.querySelectorAll("tr");
+                rows.forEach((row) => {
+                    const rowTypeSelect = row.querySelector(".fabric-row-type");
+                    if (rowTypeSelect && !rowTypeSelect.value) {
+                        rowTypeSelect.value = typeSelect.value || "";
+                    }
+                });
             });
-            if (dropdown) dropdown.classList.add('show');
+
+            addRow();
+            refreshOptLabels();
+            section.style.display = typeSelect.value ? "block" : "none";
         }
 
-        function getFilterInput(field) {
-            const container = document.getElementById(`select-${field.replace(' ', '_')}`);
-            return container ? container.querySelector('.select-input-wrapper input') : null;
+        function collectFabricRows() {
+            const tableBody = document.getElementById("fabric-table-body");
+            if (!tableBody) return [];
+            const rows = Array.from(tableBody.querySelectorAll("tr"));
+            return rows
+                .map((row) => ({
+                    type: row.querySelector(".fabric-row-type")?.value?.trim() || "",
+                    fabric: row.querySelector(".fabric-row-fabric")?.value?.trim() || "",
+                    header: row.querySelector(".fabric-row-header")?.value?.trim() || "",
+                    gms: row.querySelector(".fabric-row-gms")?.value?.trim() || "",
+                    composition: row.querySelector(".fabric-row-composition")?.value?.trim() || "",
+                    width: row.querySelector(".fabric-row-width")?.value?.trim() || ""
+                }))
+                .filter((item) => item.type || item.fabric || item.header || item.gms || item.composition || item.width);
         }
 
-        function syncFilterFieldDisplay(field) {
-            const input = getFilterInput(field);
-            if (!input) return;
-            const selections = activeFilters[field] || [];
-            if (selections.length === 0) {
-                input.value = "";
-                input.title = "";
-                return;
-            }
-            input.value = selections.join(", ");
-            input.title = selections.join(", ");
+        function setupCadAttachment() {
+            const uploadZone = document.getElementById("upload-zone");
+            const fileInput = document.getElementById("cad-file");
+            const urlInput = document.getElementById("cad-url");
+            const uploadLabel = document.getElementById("upload-label");
+            const uploadSubtext = document.getElementById("upload-subtext");
+            if (!uploadZone || !fileInput || !urlInput || !uploadLabel || !uploadSubtext) return;
+
+            const defaultLabel = "Click to upload CAD files";
+            const maxCadFileMb = 50;
+            const defaultSubtext = `DXF, DWG or PDF (Max ${maxCadFileMb}MB each)`;
+
+            const mergeFiles = (currentFiles, incomingFiles) => {
+                const mergedMap = new Map();
+                [...currentFiles, ...incomingFiles].forEach((file) => {
+                    if (!file) return;
+                    const key = `${file.name}__${file.size}__${file.lastModified}`;
+                    if (!mergedMap.has(key)) mergedMap.set(key, file);
+                });
+                return Array.from(mergedMap.values());
+            };
+
+            const setFromFiles = (files, { append = false } = {}) => {
+                const incomingFiles = Array.from(files || []);
+                if (!incomingFiles.length) {
+                    if (!append) {
+                        selectedCadFiles = [];
+                        uploadLabel.innerText = defaultLabel;
+                        uploadSubtext.innerText = defaultSubtext;
+                    }
+                    return true;
+                }
+                const filesToValidate = append ? mergeFiles(selectedCadFiles, incomingFiles) : incomingFiles;
+                const maxBytes = maxCadFileMb * 1024 * 1024;
+                const oversizedFile = filesToValidate.find((file) => file.size > maxBytes);
+                if (oversizedFile) {
+                    selectedCadFiles = append ? selectedCadFiles : [];
+                    uploadLabel.innerText = "File too large";
+                    uploadSubtext.innerText = `${oversizedFile.name}: max ${maxCadFileMb}MB.`;
+                    fileInput.value = "";
+                    return false;
+                }
+
+                const allowedExt = new Set(["dxf", "dwg", "pdf", "zip"]);
+                let hasUnrecognizedType = false;
+                for (const file of filesToValidate) {
+                    const parts = String(file.name || "").split(".");
+                    const fileExt = parts.length > 1 ? parts.pop().toLowerCase() : "";
+                    const extOk = !fileExt || allowedExt.has(fileExt);
+                    const mimeOk = !file.type || /(pdf|autocad|cad|dwg|dxf|zip)/i.test(file.type);
+                    if (!extOk && !mimeOk) hasUnrecognizedType = true;
+                }
+
+                const preview = filesToValidate
+                    .slice(0, 2)
+                    .map((file) => file.name)
+                    .join(", ");
+                const moreCount = Math.max(0, filesToValidate.length - 2);
+
+                uploadLabel.innerText = `${filesToValidate.length} file(s) selected`;
+                uploadSubtext.innerText = hasUnrecognizedType
+                    ? "Some files have unrecognized type, but upload will continue"
+                    : (preview ? `${preview}${moreCount > 0 ? ` +${moreCount} more` : ""}` : "Files ready for upload");
+                selectedCadFiles = filesToValidate;
+                return true;
+            };
+
+            uploadZone.addEventListener("click", (e) => {
+                if (e.target && (e.target.closest("#cad-url") || e.target.closest(".or-divider"))) return;
+                fileInput.click();
+            });
+
+            fileInput.addEventListener("change", () => {
+                const ok = setFromFiles(fileInput.files, { append: true });
+                if (ok && fileInput.files && fileInput.files.length > 0) urlInput.value = "";
+                fileInput.value = "";
+            });
+
+            const preventDefaults = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+            };
+
+            ["dragenter", "dragover"].forEach((eventName) => {
+                uploadZone.addEventListener(eventName, (e) => {
+                    preventDefaults(e);
+                    uploadZone.classList.add("drag-active");
+                });
+            });
+            ["dragleave", "drop"].forEach((eventName) => {
+                uploadZone.addEventListener(eventName, (e) => {
+                    preventDefaults(e);
+                    uploadZone.classList.remove("drag-active");
+                });
+            });
+
+            uploadZone.addEventListener("drop", (e) => {
+                const droppedFiles = e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files : null;
+                if (!droppedFiles || droppedFiles.length === 0) return;
+                const ok = setFromFiles(droppedFiles, { append: true });
+                if (!ok) return;
+                urlInput.value = "";
+            });
+
+            urlInput.addEventListener("input", () => {
+                const urlValue = urlInput.value.trim();
+                if (!urlValue) return;
+                selectedCadFiles = [];
+                fileInput.value = "";
+                uploadLabel.innerText = "CAD URL added";
+                uploadSubtext.innerText = "Link will be saved as attachment";
+            });
+
+            urlInput.addEventListener("paste", () => {
+                setTimeout(() => {
+                    const pasted = urlInput.value.trim();
+                    if (!pasted) return;
+                    selectedCadFiles = [];
+                    fileInput.value = "";
+                    uploadLabel.innerText = "CAD URL added";
+                    uploadSubtext.innerText = "Link pasted successfully";
+                }, 0);
+            });
         }
 
-        // --- SESSION MANAGEMENT ---
+        // --- NAVBAR TOGGLE & CALENDAR JS ---
+
+        // --- GESTION DE SESSION ET PROFIL ---
 
         function consumeUrlSession() {
             const REMEMBERED_USER_KEY = 'ACC_REMEMBERED_USER';
@@ -1538,16 +1805,21 @@
                     const decodedData = JSON.parse(decodeURIComponent(escape(atob(encodedData))));
                     if (decodedData && decodedData.loginId) {
                         localStorage.setItem(REMEMBERED_USER_KEY, JSON.stringify(decodedData));
+                        // Clean up URL
                         window.history.replaceState(null, null, window.location.pathname);
                         return true;
                     }
-                } catch (e) { console.error('Session error:', e); }
+                } catch (e) {
+                    console.error('Failed to parse session from URL:', e);
+                }
             }
             return false;
         }
 
         function setupUserSession() {
             const REMEMBERED_USER_KEY = 'ACC_REMEMBERED_USER';
+            
+            // 0. Essayer de récupérer la session depuis l'URL d'abord
             consumeUrlSession();
 
             const userAvatar = document.getElementById('user-avatar');
@@ -1558,698 +1830,145 @@
 
             if (!userAvatar || !dropdownEmail || !profileTrigger || !userDropdown || !signOutBtn) return;
 
+            // 1. Récupération de la session
             const sessionData = JSON.parse(localStorage.getItem(REMEMBERED_USER_KEY) || 'null');
+            
             if (sessionData) {
                 const name = sessionData.username || sessionData.loginId || 'User';
                 const email = sessionData.email || sessionData.loginId || 'No email';
+                
+                // Mettre à jour l'avatar (initiales)
                 userAvatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=ed8936&color=fff&bold=true`;
+                userAvatar.alt = name;
+                
+                // Mettre à jour l'email dans le menu
                 dropdownEmail.textContent = email;
-            } else { dropdownEmail.textContent = 'Non connecté'; }
+            } else {
+                dropdownEmail.textContent = 'Non connecté';
+            }
 
+            // 2. Toggle du menu
             profileTrigger.addEventListener('click', (e) => {
                 e.stopPropagation();
                 userDropdown.classList.toggle('active');
             });
 
+            // Fermer si clic ailleurs
             document.addEventListener('click', (e) => {
-                if (!profileTrigger.contains(e.target)) userDropdown.classList.remove('active');
+                if (!profileTrigger.contains(e.target)) {
+                    userDropdown.classList.remove('active');
+                }
             });
 
+            // 3. Bouton Sign Out
             signOutBtn.addEventListener('click', () => {
                 localStorage.removeItem(REMEMBERED_USER_KEY);
                 window.location.href = 'https://costing-app-beta.vercel.app/';
             });
         }
 
-        function syncAllFilterFieldDisplays() {
-            Object.keys(activeFilters).forEach(syncFilterFieldDisplay);
-        }
+        function setupNavigation() {
+            const navNewRequest = document.getElementById("nav-new-request");
+            const navCalendar = document.getElementById("nav-calendar");
+            const formSection = document.getElementById("form-section");
+            const calendarSection = document.getElementById("calendar-section");
+            const footer = document.getElementById("main-footer");
 
-        function populateFilterOptions() {
-            const fields = ["C_Number", "Customer_Ref", "Customer", "PL_Name", "Status"];
-            fields.forEach(field => {
-                const containerId = `dropdown-${field.replace(' ', '_')}`;
-                const container = document.getElementById(containerId);
-                if (!container) return;
-                const uniqueValues = [...new Set(globalData.map(item => item[field] ?? (item.raw && item.raw[field])))]
-                    .filter(val => val !== undefined && val !== null && String(val).trim() !== "")
-                    .map(val => String(val).trim())
-                    .sort();
-
-                container.innerHTML = "";
-                uniqueValues.forEach(val => {
-                    const isSelected = (activeFilters[field] || []).includes(val);
-                    const label = document.createElement('label');
-                    label.className = `filter-option ${isSelected ? "selected" : ""}`;
-                    label.innerHTML = `
-                <span>${val}</span>
-            `;
-                    label.dataset.field = field;
-                    label.dataset.value = val;
-                    label.onclick = () => handleOptionSelect(field, val);
-                    container.appendChild(label);
+            if(navNewRequest && navCalendar) {
+                navNewRequest.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    navNewRequest.classList.add("active");
+                    navCalendar.classList.remove("active");
+                    formSection.style.display = "block";
+                    footer.style.display = "flex";
+                    calendarSection.style.display = "none";
                 });
-            });
-            initIcons();
-            syncAllFilterFieldDisplays();
-        }
 
-        function closeFilterModal() {
-            const bar = document.getElementById("filter-bar");
-            if (bar) bar.classList.remove("active");
-            document.querySelectorAll('.options-dropdown').forEach(d => d.classList.remove('show'));
-        }
+                navCalendar.addEventListener("click", async (e) => {
+                    e.preventDefault();
+                    navCalendar.classList.add("active");
+                    navNewRequest.classList.remove("active");
+                    formSection.style.display = "none";
+                    footer.style.display = "none";
+                    calendarSection.style.display = "block";
 
-        function handleOptionSelect(field, val) {
-            if (!activeFilters[field]) activeFilters[field] = [];
-            if (activeFilters[field].includes(val)) {
-                activeFilters[field] = activeFilters[field].filter(v => v !== val);
-            } else {
-                activeFilters[field].push(val);
-            }
-            syncFilterFieldDisplay(field);
-            populateFilterOptions();
-            openDropdown(field);
-        }
-
-        function filterOptions(field, text) {
-            const containerId = `dropdown-${field.replace(' ', '_')}`;
-            const container = document.getElementById(containerId);
-            const options = container.querySelectorAll('.filter-option');
-            const dropdown = document.getElementById(containerId);
-
-            // Ouvrir le dropdown si on commence à écrire
-            if (text.length > 0) dropdown.classList.add('show');
-
-            options.forEach(opt => {
-                const val = opt.querySelector('span').innerText.toLowerCase();
-                if (val.includes(text.toLowerCase())) {
-                    opt.style.display = "flex";
-                } else {
-                    opt.style.display = "none";
-                }
-            });
-        }
-
-        function applyFilters() {
-            currentPage = 1; // Reset to page 1 on filter
-            const currentStatusTarget = String(activeViewMode || "").trim().toLowerCase();
-            const selectedStatuses = (activeFilters["Status"] || []).map(s => String(s).trim().toLowerCase());
-
-            filteredData = globalData.filter(row => {
-                // Filter by Status (activeViewMode)
-                const rowStatus = String(row.status || row.Status || (row.raw && row.raw.Status) || "").trim().toLowerCase();
-                const statusMatched = selectedStatuses.length > 0
-                    ? selectedStatuses.includes(rowStatus)
-                    : rowStatus === currentStatusTarget;
-                if (!statusMatched) return false;
-
-                const matchSearch = globalSearchText === "" ||
-                    String(row["C_Number"] || (row.raw && row.raw["C_Number"]) || "").toLowerCase().includes(globalSearchText) ||
-                    String(row["Customer_Ref"] || (row.raw && row.raw["Customer_Ref"]) || "").toLowerCase().includes(globalSearchText) ||
-                    String(row["Customer"] || (row.raw && row.raw["Customer"]) || "").toLowerCase().includes(globalSearchText);
-
-                return matchSearch &&
-                    ((activeFilters["C_Number"] || []).length === 0 || (activeFilters["C_Number"] || []).includes(row["C_Number"] || (row.raw && row.raw["C_Number"]))) &&
-                    ((activeFilters["Customer_Ref"] || []).length === 0 || (activeFilters["Customer_Ref"] || []).includes(row["Customer_Ref"] || (row.raw && row.raw["Customer_Ref"]))) &&
-                    ((activeFilters["Customer"] || []).length === 0 || (activeFilters["Customer"] || []).includes(row["Customer"] || (row.raw && row.raw["Customer"]))) &&
-                    ((activeFilters["PL_Name"] || []).length === 0 || (activeFilters["PL_Name"] || []).includes(row["PL_Name"] || (row.raw && row.raw["PL_Name"])));
-            });
-
-            renderTable();
-        }
-
-        function resetFilters() {
-            document.querySelectorAll('.select-input-wrapper input[type="text"]').forEach(input => input.value = "");
-            document.querySelectorAll('.filter-option').forEach(opt => opt.style.display = "flex");
-
-            // Réinitialiser l'objet des filtres
-            activeFilters = {
-                "C_Number": [],
-                "Customer_Ref": [],
-                "Customer": [],
-                "PL_Name": [],
-                "Status": []
-            };
-
-            syncAllFilterFieldDisplays();
-            applyFilters();
-        }
-
-
-
-        function renderTable() {
-            const tbody = document.getElementById("table-body");
-            const btnPrev = document.getElementById("btn-prev-page");
-            const btnNext = document.getElementById("btn-next-page");
-            const pageInfo = document.getElementById("page-info");
-            
-            tbody.innerHTML = "";
-            document.getElementById("total-requests").innerText = `Total Requests: ${filteredData.length}`;
-
-            if (filteredData.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">No matching records found.</td></tr>';
-                if (btnPrev) btnPrev.disabled = true;
-                if (btnNext) btnNext.disabled = true;
-                if (pageInfo) pageInfo.innerText = "Page 1 of 1";
-                return;
-            }
-
-            const totalPages = Math.ceil(filteredData.length / rowsPerPage);
-            if (currentPage > totalPages) currentPage = totalPages || 1;
-
-            // Slice data for pagination
-            const start = (currentPage - 1) * rowsPerPage;
-            const end = start + rowsPerPage;
-            const pageData = filteredData.slice(start, end);
-
-            // Update UI components
-            if (btnPrev) btnPrev.disabled = (currentPage === 1);
-            if (btnNext) btnNext.disabled = (currentPage === totalPages);
-            if (pageInfo) pageInfo.innerText = `Page ${currentPage} of ${totalPages}`;
-
-            const formatDate = (dateStr) => {
-                if (!dateStr || String(dateStr).trim() === '-' || String(dateStr).trim() === '') return '';
-                const d = new Date(dateStr);
-                return isNaN(d) ? dateStr : d.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
-            };
-
-            pageData.forEach(row => {
-                const tr = document.createElement("tr");
-
-                let assigneesHtml = '';
-                const assigneeList = (row["PL_Name"] || 'Unassigned').split(',').map(s => s.trim()).filter(s => s);
-                if (assigneeList.length === 0) assigneeList.push('Unassigned');
-
-                let limit = 3;
-                let fullNames = assigneeList.join(', ');
-                assigneesHtml += `<div style="display:flex; flex-direction:column; gap:4px;" title="All PL Names:\n${fullNames.replace(/, /g, '\n')}">`;
-                for (let i = 0; i < assigneeList.length; i++) {
-                    if (i < limit) {
-                        let name = assigneeList[i];
-                        const avatarUrl = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(name === 'Unassigned' ? 'U' : name) + '&background=random&color=fff';
-                        assigneesHtml += `
-                        <div style="display: flex; align-items: center; gap: 8px;">
-                          <img src="${avatarUrl}" alt="${name}" style="width: 24px; height: 24px; border-radius: 50%;" />
-                          <span>${name}</span>
-                        </div>`;
-                    }
-                }
-                if (assigneeList.length > limit) {
-                    let diff = assigneeList.length - limit;
-                    assigneesHtml += `
-                        <div style="display: flex; align-items: center; gap: 8px; color: var(--primary); font-weight: 600; font-size: 0.85rem; padding-left: 2px;">
-                          <div style="width: 20px; height: 20px; border-radius: 50%; background-color: #e2e8f0; display:flex; align-items:center; justify-content:center; font-size: 10px; font-weight: bold; color: #475569;">+${diff}</div>
-                          <span>more...</span>
-                        </div>`;
-                }
-                assigneesHtml += `</div>`;
-
-                // Columns: C Number, Customer Reference, Customer, PL Name, Costing Expected Date, Status, Meeting Date, Action
-                tr.innerHTML = `
-            <td><a class="req-id-link" onclick='openModalById("${row["C_Number"]}")'>${row["C_Number"] || ''}</a></td>
-            <td>${row["Customer_Ref"] || ''}</td>
-            <td>${row["Customer"] || ''}</td>
-            <td>${assigneesHtml}</td>
-            <td>${formatDate(row["Costing_Expected_Date"])}</td>
-            <td><span class="status-pill">${row["Status"] || ''}</span></td>
-            <td>${formatDate(row["Meeting Date"])}</td>
-            <td><button class="btn-outline-blue btn-sm" onclick='openModalById("${row["C_Number"]}")' style="padding:4px 8px;font-size:0.8rem;">Details</button></td>
-        `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function exportFilteredToExcel() {
-            if (!Array.isArray(filteredData) || filteredData.length === 0) {
-                alert("No records to export.");
-                return;
-            }
-
-            const columns = [
-                { key: "C_Number", label: "C Number" },
-                { key: "Customer_Ref", label: "Customer Reference" },
-                { key: "Customer", label: "Customer" },
-                { key: "PL_Name", label: "PL Name" },
-                { key: "Costing_Expected_Date", label: "Costing Expected Date" },
-                { key: "Status", label: "Status" },
-                { key: "Meeting Date", label: "Meeting Date" }
-            ];
-
-            const escapeCsv = (value) => {
-                const text = String(value ?? "");
-                if (text.includes(",") || text.includes('"') || text.includes("\n") || text.includes("\r")) {
-                    return `"${text.replace(/"/g, '""')}"`;
-                }
-                return text;
-            };
-
-            const headerRow = columns.map((col) => escapeCsv(col.label)).join(",");
-            const dataRows = filteredData.map((row) =>
-                columns
-                    .map((col) => {
-                        const cellValue = row[col.key] ?? (row.raw && row.raw[col.key]) ?? "";
-                        return escapeCsv(cellValue);
-                    })
-                    .join(",")
-            );
-            const csvContent = [headerRow, ...dataRows].join("\r\n");
-
-            const statusLabel = getStatusDisplayLabel(activeViewMode).replace(/\s+/g, "_");
-            const timestamp = new Date().toISOString().slice(0, 10);
-            const fileName = `Meeting_${statusLabel}_${timestamp}.csv`;
-
-            const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = fileName;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-        }
-
-        function openModalById(c_num) {
-            const row = globalData.find(r => r["C_Number"] === c_num);
-            if (row) openModal(row);
-        }
-
-        function openModal(row) {
-            currentModalRow = row;
-            document.getElementById("edit-row-index").value = row._rowIndex;
-            isEditing = false;
-            renderFabricTable(row);
-
-            const list = document.getElementById("modal-details-list");
-            list.innerHTML = "";
-
-            DETAIL_FIELDS.forEach(field => {
-                const div = document.createElement('div');
-                div.className = "detail-row";
-
-                let labelName = field === "C_Number" ? "C Number" : field;
-                if (field === "Customer_Ref") labelName = "Customer Reference";
-                if (field === "PL_Name") labelName = "PL Name";
-                if (field === "Acc_Name") labelName = "Acc Name";
-                if (field === "Customer_Department") labelName = "Cus Dept";
-                if (field === "Req_Date") labelName = "Created";
-
-                let val = row[field];
-                if (field === "Acc_Name") {
-                    val = row["Acc_Name"]
-                        || row["Acc Name"]
-                        || row["ACC Name"]
-                        || row["ACC_Name"]
-                        || row["acc_name"]
-                        || row["ACC"];
-                }
-                if (val === undefined || val === "") val = "N/A";
-
-                let displayVal = val;
-                // Format Created date exactly to DD/MM/YYYY
-                if (field === "Req_Date" && val !== "N/A") {
-                    let d = null;
-                    if (val instanceof Date) {
-                        d = val;
+                    if(!calendarLoaded) {
+                        await fetchCalendarData();
                     } else {
-                        d = new Date(val);
+                        renderCalendar();
                     }
-
-                    if (d && !isNaN(d)) {
-                        const day = String(d.getDate()).padStart(2, '0');
-                        const month = String(d.getMonth() + 1).padStart(2, '0');
-                        const year = d.getFullYear();
-                        displayVal = `${day}/${month}/${year}`;
-                    }
-                }
-
-                if (field === "Attachments" && val !== "N/A" && String(val).startsWith("http")) {
-                    displayVal = `<a href="${val}" target="_blank" style="color:#3b82f6;">Open Folder</a>`;
-                }
-
-                div.innerHTML = `
-            <span class="detail-label">${labelName}</span>
-            <span class="detail-value" id="val-${field}">${displayVal}</span>
-        `;
-                list.appendChild(div);
-            });
-
-            cancelEditMode(true); // reset state without triggering re-render
-            document.getElementById("request-modal").style.display = "flex";
-            if (typeof resetProcessMenu === 'function') resetProcessMenu();
-
-            // Hide action buttons for Cancel and Awaiting Techpack views
-            if (activeViewMode !== "Awaiting Meeting") {
-                document.getElementById("btn-edit").style.display = "none";
-                document.getElementById("main-actions").style.display = "none";
-            } else {
-                document.getElementById("btn-edit").style.display = "block";
-                document.getElementById("main-actions").style.display = "flex";
-            }
-        }
-
-        function getRowValueByAliases(row, aliases) {
-            if (!row) return "N/A";
-            for (const alias of aliases) {
-                const direct = row[alias];
-                if (direct !== undefined && direct !== null && String(direct).trim() !== "") {
-                    return String(direct).trim();
-                }
-                if (row.raw) {
-                    const nested = row.raw[alias];
-                    if (nested !== undefined && nested !== null && String(nested).trim() !== "") {
-                        return String(nested).trim();
-                    }
-                }
-            }
-
-            const allEntries = Object.entries({ ...(row.raw || {}), ...row });
-            for (const alias of aliases) {
-                const target = String(alias || "").toLowerCase().replace(/[\s_]/g, "");
-                const found = allEntries.find(([k, v]) =>
-                    String(k || "").toLowerCase().replace(/[\s_]/g, "") === target &&
-                    v !== undefined && v !== null && String(v).trim() !== ""
-                );
-                if (found) return String(found[1]).trim();
-            }
-            return "N/A";
-        }
-
-        function splitFabricCellValue(value) {
-            const text = String(value || "").trim();
-            if (!text || text === "N/A") return [];
-            if (text.includes("\n")) {
-                return text.split(/\r?\n/).map(v => v.trim()).filter(Boolean);
-            }
-            return [text];
-        }
-
-        function buildFabricRowsFromRow(row) {
-            const supplierType = String(getRowValueByAliases(row, ["Fabric Supplier", "Fabric_Supplier", "Type", "Fabric Type"]) || "")
-                .trim()
-                .toUpperCase();
-            const rawAddOns = row?.["Fabric Add Ons"] || row?.["Fabric AddOns"] || row?.["Fabric_Add_Ons"] || row?.raw?.["Fabric Add Ons"] || "";
-            if (rawAddOns) {
-                try {
-                    const parsed = JSON.parse(rawAddOns);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        return parsed.slice(0, FABRIC_OPT_LABELS.length).map((item, index) => ({
-                            opt: FABRIC_OPT_LABELS[index],
-                            type: String(item?.type || supplierType || "").trim().toUpperCase(),
-                            fabric: String(item?.fabric || "").trim(),
-                            gms: String(item?.gms || "").trim(),
-                            composition: String(item?.composition || "").trim(),
-                            width: String(item?.width || "").trim(),
-                            header: String(item?.header || "").trim()
-                        }));
-                    }
-                } catch (e) {
-                    // Fallback to legacy flat columns when JSON cannot be parsed.
-                }
-            }
-
-            const typeVals = splitFabricCellValue(getRowValueByAliases(row, ["Fabric Supplier", "Fabric_Supplier", "Type", "Fabric Type"])).map(v => String(v).toUpperCase());
-            const fabricVals = splitFabricCellValue(getRowValueByAliases(row, ["Fabric", "Main Fabric", "Main_Fabric"]));
-            const gmsVals = splitFabricCellValue(getRowValueByAliases(row, ["GMS", "Gsm", "GSM"]));
-            const compVals = splitFabricCellValue(getRowValueByAliases(row, ["Composition", "Comp"]));
-            const widthVals = splitFabricCellValue(getRowValueByAliases(row, ["Width", "Fabric Width"]));
-            const headerVals = splitFabricCellValue(getRowValueByAliases(row, ["Header", "Fabric Header", "Fabric_Header"]));
-            const optVals = splitFabricCellValue(getRowValueByAliases(row, ["Opt", "OPT", "Option"]));
-
-            const maxRows = Math.max(typeVals.length, fabricVals.length, gmsVals.length, compVals.length, widthVals.length, headerVals.length, optVals.length, 1);
-            const rows = [];
-            for (let i = 0; i < Math.min(maxRows, FABRIC_OPT_LABELS.length); i++) {
-                rows.push({
-                    opt: optVals[i] || FABRIC_OPT_LABELS[i],
-                    type: typeVals[i] || "",
-                    fabric: fabricVals[i] || "",
-                    gms: gmsVals[i] || "",
-                    composition: compVals[i] || "",
-                    width: widthVals[i] || "",
-                    header: headerVals[i] || ""
                 });
             }
-            return rows;
-        }
-
-        function createFabricTypeOptions(selectedValue) {
-            const safeValue = String(selectedValue || "").toUpperCase();
-            return `
-                <option value="">Select...</option>
-                <option value="CDL" ${safeValue === "CDL" ? "selected" : ""}>CDL</option>
-                <option value="EXTERNAL" ${safeValue === "EXTERNAL" ? "selected" : ""}>EXTERNAL</option>
-            `;
-        }
-
-        function collectFabricRowsFromTable() {
-            const body = document.getElementById("fabric-table-body");
-            if (!body) return [];
-            const rows = Array.from(body.querySelectorAll("tr"));
-            return rows.map((tr, idx) => ({
-                opt: FABRIC_OPT_LABELS[idx] || "",
-                type: tr.querySelector(".fabric-cell-type")?.value?.trim() || "",
-                fabric: tr.querySelector(".fabric-cell-fabric")?.value?.trim() || "",
-                gms: tr.querySelector(".fabric-cell-gms")?.value?.trim() || "",
-                composition: tr.querySelector(".fabric-cell-composition")?.value?.trim() || "",
-                width: tr.querySelector(".fabric-cell-width")?.value?.trim() || "",
-                header: tr.querySelector(".fabric-cell-header")?.value?.trim() || ""
-            }));
-        }
-
-        function renderFabricTableBody() {
-            const body = document.getElementById("fabric-table-body");
-            if (!body) return;
-            body.innerHTML = "";
-            visibleFabricRows.forEach((fabricRow, index) => {
-                const tr = document.createElement("tr");
-                tr.innerHTML = `
-                    <td><span class="fabric-opt-chip">${FABRIC_OPT_LABELS[index] || fabricRow.opt || ""}</span></td>
-                    <td><select class="fabric-cell-select fabric-cell-type" ${isEditing ? "" : "disabled"}>${createFabricTypeOptions(fabricRow.type)}</select></td>
-                    <td><input type="text" class="fabric-cell-input fabric-cell-fabric" value="${(fabricRow.fabric || "").replace(/"/g, "&quot;")}" ${isEditing ? "" : "disabled"}></td>
-                    <td><input type="text" class="fabric-cell-input fabric-cell-gms" value="${(fabricRow.gms || "").replace(/"/g, "&quot;")}" ${isEditing ? "" : "disabled"}></td>
-                    <td><input type="text" class="fabric-cell-input fabric-cell-composition" value="${(fabricRow.composition || "").replace(/"/g, "&quot;")}" ${isEditing ? "" : "disabled"}></td>
-                    <td><input type="text" class="fabric-cell-input fabric-cell-width" value="${(fabricRow.width || "").replace(/"/g, "&quot;")}" ${isEditing ? "" : "disabled"}></td>
-                    <td><input type="text" class="fabric-cell-input fabric-cell-header" value="${(fabricRow.header || "").replace(/"/g, "&quot;")}" ${isEditing ? "" : "disabled"}></td>
-                `;
-                body.appendChild(tr);
+            
+            // Buttons calendar
+            document.getElementById('cal-prev-btn')?.addEventListener('click', () => {
+                calCurrentDate.setMonth(calCurrentDate.getMonth() - 1);
+                renderCalendar();
+            });
+            document.getElementById('cal-next-btn')?.addEventListener('click', () => {
+                calCurrentDate.setMonth(calCurrentDate.getMonth() + 1);
+                renderCalendar();
+            });
+            document.getElementById('close-calendar-day-btn')?.addEventListener('click', () => {
+                document.getElementById('calendar-day-modal').style.display = 'none';
+            });
+            document.getElementById('close-details-btn')?.addEventListener('click', () => {
+                document.getElementById('details-modal').style.display = 'none';
             });
         }
 
-        function refreshFabricActionButtons() {
-            const addBtn = document.getElementById("fabric-add-col-btn");
-            const removeBtn = document.getElementById("fabric-remove-col-btn");
-            if (addBtn) {
-                addBtn.disabled = !isEditing || visibleFabricRows.length >= FABRIC_OPT_LABELS.length;
-            }
-            if (removeBtn) {
-                removeBtn.disabled = !isEditing || visibleFabricRows.length <= 1;
-            }
-        }
-
-        function renderFabricTable(row) {
-            const head = document.getElementById("fabric-table-head");
-            if (!head) return;
-
-            head.innerHTML = "";
-
-            FABRIC_TABLE_COLUMNS.forEach(col => {
-                const th = document.createElement("th");
-                th.textContent = col.label;
-                head.appendChild(th);
-            });
-
-            visibleFabricRows = buildFabricRowsFromRow(row);
-            if (visibleFabricRows.length === 0) {
-                visibleFabricRows = [{ opt: "A", type: "", fabric: "", gms: "", composition: "", width: "", header: "" }];
-            }
-            renderFabricTableBody();
-            refreshFabricActionButtons();
-        }
-
-        function addFabricColumn() {
-            if (!isEditing) return;
-            visibleFabricRows = collectFabricRowsFromTable();
-            if (visibleFabricRows.length >= FABRIC_OPT_LABELS.length) return;
-            visibleFabricRows.push({
-                opt: FABRIC_OPT_LABELS[visibleFabricRows.length],
-                type: "",
-                fabric: "",
-                gms: "",
-                composition: "",
-                width: "",
-                header: ""
-            });
-            renderFabricTableBody();
-            refreshFabricActionButtons();
-        }
-
-        function removeFabricColumn() {
-            if (!isEditing) return;
-            visibleFabricRows = collectFabricRowsFromTable();
-            if (visibleFabricRows.length <= 1) return;
-            visibleFabricRows.pop();
-            renderFabricTableBody();
-            refreshFabricActionButtons();
-        }
-
-        function closeModal() {
-            document.getElementById("request-modal").style.display = "none";
-        }
-
-        let isEditing = false;
-        function enableEditMode() {
-            isEditing = true;
-            document.getElementById("main-actions").style.display = "none";
-            document.getElementById("btn-edit").style.display = "none";
-            document.getElementById("edit-actions").style.display = "flex";
-            visibleFabricRows = collectFabricRowsFromTable();
-            renderFabricTableBody();
-            refreshFabricActionButtons();
-
-            // Transform values into inputs
-            DETAIL_FIELDS.forEach(field => {
-                if (field === "Attachments" || field === "Created By" || field === "Req_Date" || field === "C_Number" || field === "Req_Remarks" || field === "Acc_Name") return; // Keep non-editable
-
-                const valSpan = document.getElementById(`val-${field}`);
-                if (valSpan) {
-                    const currentVal = currentModalRow[field] || "";
-                    valSpan.innerHTML = `<input type="text" class="detail-input" id="input-${field}" value="${currentVal}">`;
+        const globalParseSheetDate = (dateStr) => {
+            if (!dateStr || String(dateStr).trim() === '-' || String(dateStr).trim() === '') return null;
+            let parts = String(dateStr).trim().split(' ');
+            let datePart = parts[0];
+            let timePart = parts[1] || '00:00:00';
+            if (datePart.includes('/')) {
+                let pts = datePart.split('/');
+                if (pts.length === 3) {
+                    let yr = pts[2].length === 2 ? '20' + pts[2] : pts[2];
+                    let d = new Date(`${yr}-${pts[1]}-${pts[0]}T${timePart}`);
+                    if (!isNaN(d)) return d;
                 }
-            });
-        }
-
-        function cancelEditMode(preventRender = false) {
-            isEditing = false;
-            document.getElementById("main-actions").style.display = "flex";
-            document.getElementById("btn-edit").style.display = "block";
-            document.getElementById("edit-actions").style.display = "none";
-            if (!preventRender && currentModalRow && document.getElementById("request-modal").style.display !== "none") {
-                openModal(currentModalRow); // Re-render text mode
             }
-        }
+            let fallback = new Date(dateStr);
+            return isNaN(fallback) ? null : fallback;
+        };
 
-        async function saveEdit() {
-            const updates = {};
-            let hasChanges = false;
-            DETAIL_FIELDS.forEach(field => {
-                const input = document.getElementById(`input-${field}`);
-                if (input) {
-                    if (input.value !== currentModalRow[field]) {
-                        updates[field] = input.value;
-                        hasChanges = true;
-                    }
-                }
-            });
+        const formatDateOnly = (dateValue) => {
+            const parsed = globalParseSheetDate(dateValue);
+            if (!parsed) return dateValue || '-';
+            const mm = String(parsed.getMonth() + 1).padStart(2, '0');
+            const dd = String(parsed.getDate()).padStart(2, '0');
+            const yyyy = parsed.getFullYear();
+            return `${mm} - ${dd} - ${yyyy}`;
+        };
 
-            const editedFabricRows = collectFabricRowsFromTable()
-                .map(({ type, fabric, gms, composition, width, header }) => ({
-                    type, fabric, gms, composition, width, header
-                }))
-                .filter(item => item.type || item.fabric || item.gms || item.composition || item.width || item.header);
-            const currentFabricRows = buildFabricRowsFromRow(currentModalRow)
-                .map(({ type, fabric, gms, composition, width, header }) => ({
-                    type, fabric, gms, composition, width, header
-                }))
-                .filter(item => item.type || item.fabric || item.gms || item.composition || item.width || item.header);
-
-            if (JSON.stringify(editedFabricRows) !== JSON.stringify(currentFabricRows)) {
-                const firstRow = editedFabricRows[0] || { type: "", fabric: "", header: "" };
-                updates["Fabric Add Ons"] = JSON.stringify(editedFabricRows);
-                updates["Main Fabric"] = firstRow.fabric || "";
-                updates["Fabric Header"] = firstRow.header || "";
-                updates["Fabric Supplier"] = firstRow.type || "";
-                hasChanges = true;
-            }
-
-            if (!hasChanges) {
-                cancelEditMode();
-                return;
-            }
-
-            await performUpdate(updates);
-        }
-
-        async function updateStatus(newStatus) {
-            if (currentModalRow.Status === newStatus) return; // No change
-            const updates = { Status: newStatus };
-            if (newStatus === "Awaiting Techpack") {
-                const d = new Date();
-                const day = String(d.getDate()).padStart(2, '0');
-                const month = String(d.getMonth() + 1).padStart(2, '0');
-                const year = d.getFullYear();
-                updates["Tehpack_uplaodDate"] = `${year}-${month}-${day}`;
-            }
-            await performUpdate(updates);
-        }
-
-        async function performUpdate(updates) {
-            const btnCancel = document.getElementById("btn-cancel");
-            const btnProcess = document.getElementById("btn-process");
-            const btnSave = document.getElementById("btn-save");
-
-            const spinnerHtml = '<div class="spinner"></div>';
-
-            if (updates.Status === "Cancel" && btnCancel) {
-                btnCancel.innerHTML = spinnerHtml + 'Canceling...';
-            } else if (updates.Status === "Awaiting Techpack" && btnProcess) {
-                btnProcess.innerHTML = spinnerHtml + 'Processing...';
-            } else if (btnSave) {
-                btnSave.innerHTML = spinnerHtml + 'Saving...';
-            }
-
-            if (btnSave) btnSave.disabled = true;
-            if (btnCancel) btnCancel.disabled = true;
-            if (btnProcess) btnProcess.disabled = true;
-
-            const payload = {
-                action: 'update',
-                rowIndex: currentModalRow._rowIndex,
-                updates: updates
-            };
-
+        async function fetchCalendarData() {
+            const grid = document.getElementById("calendar-grid");
+            grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 40px;">⏳ Loading calendar data from Google Sheets...</div>';
             try {
-                const res = await fetch(APPS_SCRIPT_URL, {
-                    method: 'POST',
-                    body: JSON.stringify(payload),
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-                });
-                const result = await res.json();
-
-                if (result.status === 'success') {
-                    // update local data
-                    Object.assign(currentModalRow, updates);
-                    renderTable();
-                    closeModal();
+                // Fetching all rows via the standard techpack GET endpoint
+                const response = await fetch(APPS_SCRIPT_URL);
+                const data = await response.json();
+                if(data && !data.error) {
+                    requestsRows = data;
+                    calendarLoaded = true;
+                    renderCalendar();
                 } else {
-                    alert("Update failed: " + result.message);
+                    grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: red;">Error: ${data.error || 'Unknown error'}</div>`;
                 }
             } catch (err) {
-                console.error(err);
-                alert("Action failed. See console.");
-            } finally {
-                if (btnSave) { btnSave.innerHTML = "Save Changes"; btnSave.disabled = false; }
-                if (btnCancel) { btnCancel.innerHTML = "Not Proceed"; btnCancel.disabled = false; }
-                if (btnProcess) { btnProcess.innerHTML = "Submit"; btnProcess.disabled = false; }
+                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: red;">Failed to fetch: ${err.message}</div>`;
             }
         }
 
-        let calCurrentDate = new Date();
-        let currentCalendarData = [];
-
-        function renderCalendar(data) {
-            if (data) {
-                currentCalendarData = data;
-            } else {
-                data = currentCalendarData;
-            }
-
+        function renderCalendar() {
             const grid = document.getElementById('calendar-grid');
-            if (!grid) return;
             grid.innerHTML = '';
 
             const year = calCurrentDate.getFullYear();
             const month = calCurrentDate.getMonth();
+
             const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
             document.getElementById('cal-month-title').textContent = `${monthNames[month]} ${year}`;
 
@@ -2257,27 +1976,24 @@
             const daysInMonth = new Date(year, month + 1, 0).getDate();
 
             let dayCounts = {};
-            const parseDate = (dStr) => {
-                if (!dStr) return null;
-                if (typeof dStr === 'string' && dStr.includes('/')) {
-                    const parts = dStr.split(/[ /:]/);
-                    if (parts.length >= 3) {
-                        return new Date(`${parts[2]}-${parts[1]}-${parts[0]}`);
-                    }
-                }
-                const d = new Date(dStr);
-                return isNaN(d) ? null : d;
-            };
-
-            data.forEach(row => {
-                const d = parseDate(row.Tehpack_uplaodDate);
-                if (d) {
+            let monthTotal = 0;
+            requestsRows.forEach(row => {
+                // Determine calendar plot date (using requested date or created date)
+                const dateRaw = row.Created || row.createdDate || row.Requested_Date || row.requestedDate; 
+                const d = globalParseSheetDate(dateRaw);
+                if (d && !isNaN(d)) {
                     if (d.getFullYear() === year && d.getMonth() === month) {
                         let day = d.getDate();
                         dayCounts[day] = (dayCounts[day] || 0) + 1;
+                        monthTotal++;
                     }
                 }
             });
+
+            const totalEl = document.getElementById('cal-total-requests');
+            if (totalEl) {
+                totalEl.textContent = `Total this month: ${monthTotal} | Overall: ${requestsRows.length}`;
+            }
 
             for (let x = 0; x < firstDayIndex; x++) {
                 let emptyCell = document.createElement('div');
@@ -2303,7 +2019,7 @@
                 if (dayCounts[i]) {
                     let countBadge = document.createElement('div');
                     countBadge.style.marginTop = 'auto';
-                    countBadge.style.backgroundColor = 'var(--primary-color)';
+                    countBadge.style.backgroundColor = 'var(--primary)';
                     countBadge.style.color = '#fff';
                     countBadge.style.padding = '4px 8px';
                     countBadge.style.borderRadius = '4px';
@@ -2317,36 +2033,69 @@
                     countBadge.addEventListener('mouseleave', () => countBadge.style.opacity = '1');
 
                     countBadge.addEventListener('click', () => {
-                        const dailyReqs = data.filter(r => {
-                            const rd = parseDate(r.Tehpack_uplaodDate);
-                            return rd && rd.getFullYear() === year && rd.getMonth() === month && rd.getDate() === i;
+                        const dailyReqs = requestsRows.filter(r => {
+                            const dateRaw = r.Created || r.createdDate || r.Requested_Date || r.requestedDate; 
+                            const rd = globalParseSheetDate(dateRaw);
+                            return rd && !isNaN(rd) && rd.getFullYear() === year && rd.getMonth() === month && rd.getDate() === i;
                         });
+
                         const modal = document.getElementById('calendar-day-modal');
                         const title = document.getElementById('calendar-day-title');
                         const content = document.getElementById('calendar-day-content');
 
                         if (modal && title && content) {
                             title.textContent = `Requests on ${monthNames[month]} ${i}, ${year}`;
+
                             content.innerHTML = dailyReqs.map(r => `
                                 <div style="padding: 10px 8px; border-bottom: 1px solid #f3f4f6; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
                                    <div style="display:flex; flex-direction: column;">
-                                       <span style="font-weight: 500; color: #1e293b;">${r.C_Number || 'Unknown ID'}</span>
-                                       <span style="font-size: 12px; color: #64748b;">${r.Customer || 'No Customer'}</span>
+                                       <span style="font-weight: 500; color: var(--text-main);">${r.id || r.C_Number || 'Unknown ID'}</span>
+                                       <span style="font-size: 12px; color: var(--text-muted);">${r.customer || r.Customer || 'No Customer'}</span>
                                    </div>
-                                   <button class="btn-outline-blue calendar-details-btn" data-id="${r.C_Number}" style="padding: 6px 10px; font-size: 12px;">View Details</button>
+                                   <button class="calendar-details-btn" data-id="${r.id || r.C_Number}" style="padding: 6px 10px; font-size: 12px; background:white; cursor:pointer; border:1px solid var(--border-color); border-radius:4px;">View Details</button>
                                 </div>
                              `).join('');
 
                             const calDetailsBtns = content.querySelectorAll('.calendar-details-btn');
                             calDetailsBtns.forEach(btn => {
                                 btn.addEventListener('click', (e) => {
-                                    const cnum = e.currentTarget.getAttribute('data-id');
-                                    let gRow = globalData.find(gr => gr.C_Number === cnum);
-                                    if (!gRow) {
-                                        let techRow = data.find(tr => tr.C_Number === cnum);
-                                        if (techRow) globalData.push(techRow);
+                                    const reqId = e.currentTarget.getAttribute('data-id');
+                                    const rowData = requestsRows.find(rw => (rw.id === reqId) || (rw.C_Number === reqId));
+
+                                    if (rowData) {
+                                        const detailsContent = document.getElementById('details-content');
+                                        
+                                        // Dynamic field generation: all non-empty fields except technical ones
+                                        const displayFields = Object.entries(rowData)
+                                            .filter(([key, val]) => {
+                                                if (key.startsWith('_') || key === 'raw') return false;
+                                                const strVal = String(val || "").trim();
+                                                return strVal !== "" && strVal !== "N/A" && strVal !== "-";
+                                            })
+                                            .map(([key, val]) => {
+                                                let displayValue = val;
+                                                let label = key.replace(/_/g, ' ');
+
+                                                // Special formatting for dates if key implies it or value is date-like
+                                                if (key.toLowerCase().includes('date') || key.toLowerCase().includes('created') || key.toLowerCase().includes('expected')) {
+                                                    displayValue = formatDateOnly(val);
+                                                }
+
+                                                if (key === 'Status' || key === 'status') {
+                                                    displayValue = `<span class="status-indicator" style="padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 500;">${val}</span>`;
+                                                }
+
+                                                return `
+                                                    <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f3f4f6; gap: 15px;">
+                                                        <span style="font-weight: 500; color: var(--text-muted); min-width: 140px; flex-shrink: 0;">${label}</span>
+                                                        <span style="font-weight: 600; text-align: right; word-break: break-word;">${displayValue}</span>
+                                                    </div>
+                                                `;
+                                            }).join('');
+
+                                        detailsContent.innerHTML = displayFields;
+                                        document.getElementById('details-modal').style.display = 'flex';
                                     }
-                                    openModalById(cnum);
                                 });
                             });
                             modal.style.display = 'flex';
@@ -2358,15 +2107,630 @@
             }
         }
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const prevBtn = document.getElementById('cal-prev-btn');
-            if (prevBtn) prevBtn.addEventListener('click', () => { calCurrentDate.setMonth(calCurrentDate.getMonth() - 1); renderCalendar(); });
-            const nextBtn = document.getElementById('cal-next-btn');
-            if (nextBtn) nextBtn.addEventListener('click', () => { calCurrentDate.setMonth(calCurrentDate.getMonth() + 1); renderCalendar(); });
-            const closeCalDayBtn = document.getElementById('close-calendar-day-btn');
-            if (closeCalDayBtn) closeCalDayBtn.addEventListener('click', () => { document.getElementById('calendar-day-modal').style.display = 'none'; });
-        });
+        // --- GESTION DES DONNÉES ---
+
+        async function loadCloudData() {
+            try {
+                const response = await fetch(`${APPS_SCRIPT_URL}?action=getSettings`);
+                const data = await response.json();
+                if (data && Object.keys(data).length > 0) {
+                    CLOUD_DATA.pl = data.pl || DEFAULT_DATA.pl;
+                    CLOUD_DATA.plEmails = data.plEmails || {};
+                    CLOUD_DATA.accessory = data.accessory || DEFAULT_DATA.accessory;
+                    CLOUD_DATA.accessoryEmails = data.accessoryEmails || {};
+                    lastCNumberFromSheet = data.lastCNumber || null;
+                }
+            } catch (error) {
+                console.warn("Mode hors-ligne pour les PL.");
+            }
+        }
+
+        function getSavedList(key) {
+            const local = localStorage.getItem(`list_${key}`);
+            if (local) return JSON.parse(local);
+            return CLOUD_DATA[key] || DEFAULT_DATA[key] || [];
+        }
+
+        function localAddSetting(key, value) {
+            if (!value) return;
+            let currentList = getSavedList(key);
+            if (!currentList.includes(value)) {
+                currentList.push(value);
+                localStorage.setItem(`list_${key}`, JSON.stringify(currentList));
+            }
+        }
+
+        function localRemoveSetting(key, value) {
+            let currentList = getSavedList(key);
+            currentList = currentList.filter(v => v !== value);
+            localStorage.setItem(`list_${key}`, JSON.stringify(currentList));
+        }
+
+        // --- LOGIQUE ID ---
+
+        function setupCNumber() {
+            // const year = new Date().getFullYear();
+            // let nextCounter = 0;
+
+            // if (lastCNumberFromSheet) {
+            //     const match = lastCNumberFromSheet.match(/C\d{4}(\d{5})/);
+            //     if (match && match[1]) {
+            //         nextCounter = parseInt(match[1]) + 1;
+            //     }
+            // } else {
+            //     nextCounter = parseInt(localStorage.getItem('c_number_counter') || "0");
+            // }
+
+            // const formattedCounter = String(nextCounter).padStart(5, '0');
+            const displayId = document.getElementById("display-id");
+            // if (displayId) {
+            //     displayId.innerText = `C${year}${formattedCounter}-01`;
+            // }
+            displayId.innerText = "Auto-generated after submission";
+        }
+
+        // function incrementCNumberLocally() {
+        //     let current = parseInt(localStorage.getItem('c_number_counter') || "0");
+        //     localStorage.setItem('c_number_counter', (current + 1).toString());
+        // }
+
+        // --- GESTION COMBOBOX ---
+
+        function setupCombobox(containerId, listKey) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const input = container.querySelector('input');
+            const dropdown = container.querySelector('.combo-dropdown');
+
+            const addTypedValue = () => {
+                const val = input.value.trim();
+                if (!val) return false;
+                localAddSetting(listKey, val);
+                input.value = val;
+                return true;
+            };
+
+            const render = (filter = '') => {
+                dropdown.innerHTML = '';
+                const list = getSavedList(listKey);
+                const filtered = list.filter(item => item.toLowerCase().includes(filter.toLowerCase()));
+                const normalizedFilter = filter.trim().toLowerCase();
+                const exactMatchExists = filtered.some(item => item.toLowerCase() === normalizedFilter);
+
+                filtered.forEach(item => {
+                    const li = document.createElement('li');
+                    li.className = 'combo-item';
+                    li.style.display = 'flex';
+                    li.style.justifyContent = 'space-between';
+                    li.style.alignItems = 'center';
+                    li.innerHTML = `
+                <span style="flex:1; cursor:pointer;">${item}</span>
+                <span class="delete-btn" style="color:#ef4444; padding:2px 8px; font-weight:bold; cursor:pointer; font-size:1.2rem;">&times;</span>
+            `;
+                    li.querySelector('span:first-child').onmousedown = () => {
+                        input.value = item;
+                        dropdown.style.display = 'none';
+                    };
+                    li.querySelector('.delete-btn').onmousedown = (e) => {
+                        e.stopPropagation();
+                        localRemoveSetting(listKey, item);
+                        render(input.value);
+                    };
+                    dropdown.appendChild(li);
+                });
+
+                if (normalizedFilter && !exactMatchExists) {
+                    const addLi = document.createElement('li');
+                    addLi.className = 'combo-item';
+                    addLi.style.fontWeight = '600';
+                    addLi.style.color = 'var(--primary)';
+                    addLi.textContent = `+ Add "${filter.trim()}"`;
+                    addLi.onmousedown = (e) => {
+                        e.preventDefault();
+                        const added = addTypedValue();
+                        if (added) render(input.value);
+                        dropdown.style.display = 'none';
+                    };
+                    dropdown.appendChild(addLi);
+                }
+            };
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const added = addTypedValue();
+                    if (added) {
+                        render(input.value);
+                        dropdown.style.display = 'none';
+                    }
+                }
+            });
+
+            input.onfocus = () => { render(input.value); dropdown.style.display = 'block'; };
+            input.oninput = () => render(input.value);
+            input.onblur = () => {
+                const val = input.value.trim();
+                if (val) localAddSetting(listKey, val);
+                setTimeout(() => dropdown.style.display = 'none', 200);
+            };
+        }
+
+        function setupPLCombobox(containerId, listKey) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const input = container.querySelector('input');
+            const dropdown = container.querySelector('.combo-dropdown');
+
+            const render = (filter = '') => {
+                dropdown.innerHTML = '';
+                const list = getSavedList(listKey);
+                const filtered = list.filter(name => name.toLowerCase().includes(filter.toLowerCase()) && !selectedPLs.includes(name));
+
+                filtered.forEach(name => {
+                    const li = document.createElement('li');
+                    li.className = 'combo-item';
+                    li.style.flexDirection = 'column';
+                    li.style.alignItems = 'flex-start';
+                    const email = CLOUD_DATA.plEmails ? CLOUD_DATA.plEmails[name] : "No email";
+                    li.innerHTML = `<div style="font-weight:600;">${name}</div><div style="font-size:0.7rem; color:var(--text-muted); opacity:0.8;">${email}</div>`;
+                    li.onmousedown = () => { addPLTag(name); input.value = ''; dropdown.style.display = 'none'; };
+                    dropdown.appendChild(li);
+                });
+            };
+
+            // NOUVEAU : Permettre l'ajout manuel d'un nom de PL
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const val = input.value.trim();
+                    if (val && !selectedPLs.includes(val)) {
+                        addPLTag(val);
+                        input.value = '';
+                        dropdown.style.display = 'none';
+                    }
+                }
+            });
+
+            input.onfocus = () => { render(input.value); dropdown.style.display = 'block'; };
+            input.oninput = () => render(input.value);
+            input.onblur = () => setTimeout(() => dropdown.style.display = 'none', 200);
+        }
+
+        function addPLTag(name) { if (!selectedPLs.includes(name)) { selectedPLs.push(name); renderPLTags(); } }
+        function renderPLTags() {
+            const container = document.getElementById("pl-tags");
+            if (!container) return;
+            container.innerHTML = "";
+            selectedPLs.forEach((pl, index) => {
+                const tag = document.createElement("span");
+                tag.className = "tag tag-blue";
+                tag.innerHTML = `${pl} <span style="cursor:pointer;" onclick="removePL(${index})">&times;</span>`;
+                container.appendChild(tag);
+            });
+        }
+        window.removePL = (index) => { selectedPLs.splice(index, 1); renderPLTags(); };
+
+        function setupAccessoryCombobox(containerId, listKey) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const input = container.querySelector('input');
+            const dropdown = container.querySelector('.combo-dropdown');
+
+            const render = (filter = '') => {
+                dropdown.innerHTML = '';
+                const list = getSavedList(listKey);
+                const filtered = list.filter(name => name.toLowerCase().includes(filter.toLowerCase()) && !selectedAccessories.includes(name));
+
+                filtered.forEach(name => {
+                    const li = document.createElement('li');
+                    li.className = 'combo-item';
+                    li.style.flexDirection = 'column';
+                    li.style.alignItems = 'flex-start';
+                    const email = CLOUD_DATA.accessoryEmails ? CLOUD_DATA.accessoryEmails[name] : "No email";
+                    li.innerHTML = `<div style="font-weight:600;">${name}</div><div style="font-size:0.7rem; color:var(--text-muted); opacity:0.8;">${email}</div>`;
+                    li.onmousedown = () => { addAccessoryTag(name); input.value = ''; dropdown.style.display = 'none'; };
+                    dropdown.appendChild(li);
+                });
+            };
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const val = input.value.trim();
+                    if (val && !selectedAccessories.includes(val)) {
+                        addAccessoryTag(val);
+                        input.value = '';
+                        dropdown.style.display = 'none';
+                    }
+                }
+            });
+
+            input.onfocus = () => { render(input.value); dropdown.style.display = 'block'; };
+            input.oninput = () => render(input.value);
+            input.onblur = () => setTimeout(() => dropdown.style.display = 'none', 200);
+        }
+
+        function addAccessoryTag(name) { if (!selectedAccessories.includes(name)) { selectedAccessories.push(name); renderAccessoryTags(); } }
+        function renderAccessoryTags() {
+            const container = document.getElementById("accessory-tags");
+            if (!container) return;
+            container.innerHTML = "";
+            selectedAccessories.forEach((acc, index) => {
+                const tag = document.createElement("span");
+                tag.className = "tag tag-blue";
+                tag.innerHTML = `${acc} <span style="cursor:pointer;" onclick="removeAccessory(${index})">&times;</span>`;
+                container.appendChild(tag);
+            });
+        }
+        window.removeAccessory = (index) => { selectedAccessories.splice(index, 1); renderAccessoryTags(); };
+
+        function setupAttendeesCombobox(containerId, listKey) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const input = container.querySelector('input');
+            const dropdown = container.querySelector('.combo-dropdown');
+
+            const render = (filter = '') => {
+                dropdown.innerHTML = '';
+                const list = getSavedList(listKey);
+                const filtered = list.filter(name => name.toLowerCase().includes(filter.toLowerCase()) && !selectedAttendees.some(a => a.name === name));
+
+                filtered.forEach(name => {
+                    const li = document.createElement('li');
+                    li.className = 'combo-item';
+                    li.style.flexDirection = 'column';
+                    li.style.alignItems = 'flex-start';
+                    const email = CLOUD_DATA.plEmails ? CLOUD_DATA.plEmails[name] : "No email found";
+                    li.innerHTML = `<div style="font-weight:600;">${name}</div><div style="font-size:0.7rem; color:var(--text-muted);">${email}</div>`;
+                    li.onmousedown = () => { addAttendeeTag(name, email); input.value = ''; dropdown.style.display = 'none'; };
+                    dropdown.appendChild(li);
+                });
+            };
+
+            // NOUVEAU : Gestion de l'ajout manuel par la touche Entrée ou Virgule
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ',') {
+                    e.preventDefault();
+                    const val = input.value.trim().replace(',', '');
+                    if (val && val.includes('@')) {
+                        // On ajoute l'email directement comme nom et email
+                        addAttendeeTag(val, val);
+                        input.value = '';
+                        dropdown.style.display = 'none';
+                    }
+                }
+            });
+
+            input.onfocus = () => { render(input.value); dropdown.style.display = 'block'; };
+            input.oninput = () => render(input.value);
+            input.onblur = () => setTimeout(() => dropdown.style.display = 'none', 200);
+        }
+
+        function addAttendeeTag(name, email) { if (!selectedAttendees.some(a => a.email === email)) { selectedAttendees.push({ name, email }); renderAttendeeTags(); } }
+        function renderAttendeeTags() {
+            const container = document.getElementById("attendees-tags");
+            if (!container) return;
+            container.innerHTML = "";
+            selectedAttendees.forEach((person, index) => {
+                const tag = document.createElement("span");
+                tag.className = "tag tag-purple";
+                tag.title = person.email;
+                tag.innerHTML = `${person.name} <span style="cursor:pointer;" onclick="removeAttendee(${index})">&times;</span>`;
+                container.appendChild(tag);
+            });
+        }
+        window.removeAttendee = (index) => { selectedAttendees.splice(index, 1); renderAttendeeTags(); };
+
+        function setupTabs(tabGroupId, containerAId, containerBId) {
+            const group = document.getElementById(tabGroupId);
+            if (!group) return;
+            const btns = group.querySelectorAll('.tab-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    btns.forEach(b => b.classList.remove('active'));
+                    e.currentTarget.classList.add('active');
+                    const isA = e.currentTarget.dataset.target === containerAId || e.currentTarget.dataset.target.includes('cdl');
+                    document.getElementById(containerAId).style.display = isA ? "block" : "none";
+                    document.getElementById(containerBId).style.display = isA ? "none" : "block";
+                });
+            });
+        }
+
+        function setupMeetingTabs() {
+            const btns = document.querySelectorAll('#meeting-tabs .tab-btn');
+            const statusInput = document.getElementById("dynamic-status-input");
+            const statusDisplay = document.getElementById("dynamic-status-display");
+
+            btns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // 1. Gestion visuelle des boutons (Tabs)
+                    btns.forEach(b => b.classList.remove('active'));
+                    e.currentTarget.classList.add('active');
+
+                    // 2. Basculement des conteneurs
+                    const isBrainstorm = e.currentTarget.dataset.target === "meeting-brainstorming";
+                    document.getElementById("meeting-brainstorming-container").style.display = isBrainstorm ? "block" : "none";
+                    document.getElementById("meeting-direct-container").style.display = isBrainstorm ? "none" : "block";
+
+                    // 3. Mise à jour synchronisée du Statut
+                    if (isBrainstorm) {
+                        if (statusInput) statusInput.value = "Awaiting Meeting";
+                        if (statusDisplay) {
+                            statusDisplay.innerText = "Awaiting Meeting";
+                            statusDisplay.style.background = "#eff6ff"; // Bleu clair
+                            statusDisplay.style.color = "#1e40af";      // Bleu foncé
+                        }
+                    } else {
+                        if (statusInput) statusInput.value = "Awaiting Techpack";
+                        if (statusDisplay) {
+                            statusDisplay.innerText = "Awaiting Techpack";
+                            statusDisplay.style.background = "#fff7ed"; // Orange très clair
+                            statusDisplay.style.color = "#9a3412";      // Marron/Orange foncé
+                        }
+                    }
+                });
+            });
+        }
+        function addAttendeeTag(name, email) {
+            // On vérifie si l'email n'est pas déjà présent pour éviter les doublons visuels
+            if (!selectedAttendees.some(a => a.email.toLowerCase() === email.toLowerCase())) {
+                selectedAttendees.push({ name, email });
+                renderAttendeeTags();
+            }
+        }
+        // --- SOUMISSION SÉCURISÉE ---
+
+        async function submitRequest() {
+            if (isSubmitting) return; // Sécurité : évite les doubles clics
+
+            const btn = document.getElementById("submit-btn");
+            const statusText = document.getElementById("status-text");
+            const form = document.getElementById("costing-form");
+
+            if (!form.checkValidity()) { form.reportValidity(); return; }
+
+            // Validation Reference
+            const referenceValue = document.getElementsByName("Reference")[0]?.value || "";
+            const specialCharsRegex = /[^a-zA-Z0-9\s-_]/;
+            if (specialCharsRegex.test(referenceValue)) {
+                statusText.innerText = "Error: Special characters are not allowed in the Reference.";
+                statusText.style.color = "#ef4444";
+                return;
+            }
+
+            if (selectedPLs.length === 0) {
+                statusText.innerText = "Error: Please assign at least one PL.";
+                statusText.style.color = "#ef4444";
+                return;
+            }
+
+            // Début de la phase de verrouillage
+            isSubmitting = true;
+            btn.disabled = true;
+            btn.classList.add("btn-loading"); // active le spinner
+            btn.innerText = "Verification in progress...       ";
+            statusText.innerText = "Checking the availability of ID number...";
+            statusText.style.color = "var(--primary)";
+
+            try {
+
+                // 2. Préparation des données si pas de conflit
+                statusText.innerText = "Sending data...";
+                const formData = new FormData(form);
+                let filesData = [];
+                const fileInput = document.getElementById("cad-file");
+                const cadUrlInput = document.getElementById("cad-url");
+                const cadUrl = cadUrlInput ? cadUrlInput.value.trim() : "";
+                const filesToUpload = selectedCadFiles.length > 0
+                    ? selectedCadFiles
+                    : Array.from(fileInput && fileInput.files ? fileInput.files : []);
+                if (filesToUpload.length > 0) {
+                    filesData = await Promise.all(filesToUpload.map((file) => new Promise((resolve) => {
+                        const reader = new FileReader();
+                        reader.onload = (e) => resolve({
+                            name: file.name,
+                            mimeType: file.type,
+                            base64: e.target.result.split(',')[1]
+                        });
+                        reader.readAsDataURL(file);
+                    })));
+                }
+
+                const selectedFabricType = document.getElementById("fabric-type-select")?.value || "";
+                const fabricRows = collectFabricRows();
+                if (!selectedFabricType) {
+                    statusText.innerText = "Error: Please select a fabric Type.";
+                    statusText.style.color = "#ef4444";
+                    isSubmitting = false;
+                    btn.classList.remove("btn-loading");
+                    btn.disabled = false;
+                    btn.innerHTML = "Submit Request";
+                    return;
+                }
+                if (fabricRows.length === 0) {
+                    statusText.innerText = "Error: Please add at least one fabric row.";
+                    statusText.style.color = "#ef4444";
+                    isSubmitting = false;
+                    btn.classList.remove("btn-loading");
+                    btn.disabled = false;
+                    btn.innerHTML = "Submit Request";
+                    return;
+                }
+                const firstFabricRow = fabricRows[0];
+                const mainFabric = firstFabricRow.fabric || "";
+                const fabricHeader = firstFabricRow.header || "";
+
+                const activeMeetingBtn = document.querySelector('#meeting-tabs .active');
+                const isBrainstorm = activeMeetingBtn ? (activeMeetingBtn.dataset.target === "meeting-brainstorming") : false;
+                const meetingDate = isBrainstorm ? (document.getElementsByName("Meeting Date")[0]?.value || "") : getLocalTodayIsoDate();
+                const meetingTime = isBrainstorm ? (document.getElementsByName("Meeting Time")[0]?.value || "") : "";
+                const meetingNotes = isBrainstorm ? (document.getElementById("meeting-notes-brainstorming")?.value || "") : "";
+
+                const now = new Date();
+                //date/Time
+                const formatted =
+                    now.getFullYear() + '-' +
+                    String(now.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(now.getDate()).padStart(2, '0') + 'T' +
+                    String(now.getHours()).padStart(2, '0') + ':' +
+                    String(now.getMinutes()).padStart(2, '0') + ':' +
+                    String(now.getSeconds()).padStart(2, '0');
+
+                console.log(formatted);
+
+                // On récupère les emails des tags déjà créés
+                let finalAttendees = selectedAttendees.map(a => a.email);
+                // Sécurité : On vérifie si le champ input contient encore un email non validé
+                const attendeeInput = document.querySelector('#combo-attendees input');
+                const pendingEmail = attendeeInput ? attendeeInput.value.trim() : "";
+                if (pendingEmail && pendingEmail.includes('@') && !finalAttendees.includes(pendingEmail)) {
+                    finalAttendees.push(pendingEmail);
+                }
+                // Validation obligatoire des attendees uniquement si handing over
+                if (isBrainstorm && finalAttendees.length === 0) {
+                    statusText.innerText = "Error: Please add at least one attendee for Handing over.";
+                    statusText.style.color = "#ef4444";
+                    isSubmitting = false; // libère le bouton
+                    btn.classList.remove("btn-loading");
+                    btn.disabled = false;
+                    btn.innerHTML = "Submit";
+                    return;
+                }
+
+                let finalPLs = [...selectedPLs];
+                const plInput = document.querySelector('#combo-pl input');
+                // Sécurité
+                const pendingPL = plInput ? plInput.value.trim() : "";
+                if (pendingPL && !finalPLs.includes(pendingPL)) {
+                    finalPLs.push(pendingPL);
+                }
+
+                let finalAccessories = [...selectedAccessories];
+                const accessoryInput = document.querySelector('#combo-accessory input');
+                const pendingAccessory = accessoryInput ? accessoryInput.value.trim() : "";
+                if (pendingAccessory && !finalAccessories.includes(pendingAccessory)) {
+                    finalAccessories.push(pendingAccessory);
+                }
+
+                if (isBrainstorm && meetingDate) {
+                    const selectedMeetingDate = new Date(meetingDate + "T00:00:00");
+                    const todayStart = new Date();
+                    todayStart.setHours(0, 0, 0, 0);
+                    if (!isNaN(selectedMeetingDate.getTime()) && selectedMeetingDate < todayStart) {
+                        statusText.innerText = "Error: Meeting Date cannot be in the past.";
+                        statusText.style.color = "#ef4444";
+                        isSubmitting = false;
+                        btn.classList.remove("btn-loading");
+                        btn.disabled = false;
+                        btn.innerHTML = "Submit Request";
+                        return;
+                    }
+                }
+
+                const rawRd = formData.get("Costing_RD");
+                let formattedRd = "";
+                if (rawRd) {
+                    const selected = new Date(rawRd + "T00:00:00");
+                    const todayStart = new Date();
+                    todayStart.setHours(0, 0, 0, 0);
+                    if (!isNaN(selected.getTime()) && selected < todayStart) {
+                        statusText.innerText = "Error: Costing Expected Date cannot be in the past.";
+                        statusText.style.color = "#ef4444";
+                        isSubmitting = false;
+                        btn.classList.remove("btn-loading");
+                        btn.disabled = false;
+                        btn.innerHTML = "Submit Request";
+                        return;
+                    }
+                    const [y, m, d] = rawRd.split('-');
+                    formattedRd = `${m}/${d}/${y}`;
+                }
+
+                const currentStatus = document.getElementById("dynamic-status-input")?.value || "Pending";
+                const customerType = (formData.get("Customer Type") || "").toString().trim();
+                const customerValue = customerType === "PIPELINE"
+                    ? (document.getElementById("pipeline-customer-input")?.value || "").trim()
+                    : (formData.get("Customer") || "").toString().trim();
+                
+                const plEmails = finalPLs.map(name => CLOUD_DATA.plEmails[name] || (name.includes("@") ? name : "")).filter(Boolean);
+                const accEmails = finalAccessories.map(name => (CLOUD_DATA.accessoryEmails && CLOUD_DATA.accessoryEmails[name]) || (name.includes("@") ? name : "")).filter(Boolean);
+                const attendeeEmails = selectedAttendees.map(a => a.email).join(", ");
+                const attendeeNames = selectedAttendees.map(a => a.name).join(", ");
+
+                const payload = {
+                    // "C_Number": currentIdInUI,
+                    "Req_Date": formatted,
+                    "Customer_Ref": referenceValue,
+                    "Req_Remarks": formData.get("Remarks") || "",
+                    "Block_Details": formData.get("Block Details") || "",
+                    "Costing_Expected_Date": formattedRd,
+                    "Customer_Type": customerType,
+                    "Customer": customerValue,
+                    "Customer_Department": formData.get("Customer Department") || "",
+                    "Sample_Type": formData.get("Sample Type") || "Initial",
+                    "Season": formData.get("TKL Season") || "",
+                    "Status": currentStatus,
+                    "Attachments": filesData.length > 0 ? filesData.map((file) => file.name).join(", ") : (cadUrl || "None"),
+                    "cadFileData": filesData.length > 0 ? filesData[0] : null,
+                    "cadFilesData": filesData,
+                    "PL_Name": finalPLs.join(", "),
+                    "PL_Mail": plEmails.join(", "),
+                    "Acc_Name": finalAccessories.join(", "),
+                    "Acc_Email": accEmails.join(", "),
+                    "Meeting Date": meetingDate,
+                    "Meeting_Time": meetingTime,
+                    "Meeting_Type": isBrainstorm ? "Handing over" : "Direct",
+                    "Attendees": attendeeNames,
+                    "Meeting Attendees": attendeeEmails,
+                    "Meeting_Notes": meetingNotes,
+                    "Fabric_Add_Ons": JSON.stringify(collectFabricRows()),
+                    "Created_By": (JSON.parse(localStorage.getItem("ACC_REMEMBERED_USER") || "{}")).email || ""
+                };
+
+                if (currentStatus === "Awaiting Techpack") {
+                    const d = new Date();
+                    const day = String(d.getDate()).padStart(2, '0');
+                    const month = String(d.getMonth() + 1).padStart(2, '0');
+                    const year = d.getFullYear();
+                    payload["Tehpack_uplaodDate"] = `${year}-${month}-${day}`;
+                }
+
+                // 3. Envoi définitif
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    cache: 'no-cache',
+                    body: JSON.stringify(payload)
+                });
+
+                let responseData = null;
+                try {
+                    const responseText = await response.text();
+                    responseData = responseText ? JSON.parse(responseText) : null;
+                } catch (parseError) {
+                    responseData = null;
+                }
+
+                const createdCNumber = responseData && responseData.cNumber ? String(responseData.cNumber).trim() : "";
+                const successMessage = createdCNumber
+                    ? `Request sent successfully!\nC_Number: ${createdCNumber}`
+                    : "Request sent successfully!";
+
+                statusText.innerText = "Request sent successfully!";
+                statusText.style.color = "#10b981";
+                alert(successMessage);
+                window.location.href = "https://awaiting-meet.vercel.app/";
+
+            } catch (error) {
+                isSubmitting = false;
+                statusText.innerText = "Connection error. Please try again.";
+                statusText.style.color = "#ef4444";
+                btn.classList.remove("btn-loading");
+                btn.disabled = false;
+                btn.innerHTML = "Retry submission";
+            }
+        }
     </script>
+
 </body>
 
 </html>
